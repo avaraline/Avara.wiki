@@ -1,1 +1,0 @@
-What does the sidebar look like?
