@@ -25,8 +25,10 @@ On Debian based distributions of Linux, you can install the needed dependencies 
 `cd /path/to/avara/repo && make -j && build-master/Avara`
 
 ### Apple macOS
-Avara can be built using [Xcode](https://developer.apple.com/xcode/features/) development tools and [Homebrew](https://brew.sh/).
+Avara _can_ be built using [Xcode](https://developer.apple.com/xcode/features/). But you can also use [Homebrew](https://brew.sh/). The bare minimum needed is the [Xcode Command Line developer tools](https://developer.apple.com/downloads/) and a working homebrew.
 
-You must also download SDL2.framework and SDL2_net.framework. To get these, go to the [SDL2 download page](https://www.libsdl.org/download-2.0.php) and the [SDL2_net download page](https://www.libsdl.org/projects/SDL_net/), and click the links for Macintosh under Developement Libraries. [Copy the files](https://github.com/avaraline/Avara/blob/master/.github/workflows/avara-ci.yml#L60-L65) into either `/Library/Frameworks` or `~/Library/Frameworks`.
+Make sure Homebrew has the tools we need: `brew install make git rsync`
+
+Now download SDL2.framework and SDL2_net.framework. To get these, go to **both** the [SDL2 download page](https://www.libsdl.org/download-2.0.php) and the [SDL2_net download page](https://www.libsdl.org/projects/SDL_net/), and click the links for Macintosh under Developement Libraries. [Copy the files](https://github.com/avaraline/Avara/blob/master/.github/workflows/avara-ci.yml#L60-L65) into either `/Library/Frameworks` or `~/Library/Frameworks`.
 
 After that, you should be able to build: `cd /path/to/avara/repo && make -j`. Use `make macapp` to create an app bundle. You can provide a `SIGNING_ID` environment variable to create a signed app bundle.
