@@ -8,7 +8,7 @@ In 1994, Munkki met with several other game developers, and put together a demo 
 
 Several developers were interested in his demo. Munkki wrote more experiments to show other developers and publishers, one included a Battlezone-type tank game. 
 
-Juri posted a demo of his networked multiplayer tank game to comp.sys.mac.games around 1995. In his attempt to reach other shareware/freeware developers, he got in touch with Andrew Welch of Ambrosia Software, who became the publisher for Avara.
+Juri posted a demo of his networked multiplayer tank game to to the `comp.sys.mac.games` mailing list in 1995. In his attempt to reach other shareware/freeware developers, he got in touch with Andrew Welch of Ambrosia Software, who became the publisher for Avara.
 
 ### Ambrosia Software
 
