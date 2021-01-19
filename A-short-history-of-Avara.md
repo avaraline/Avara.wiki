@@ -1,3 +1,5 @@
+See the [20th Anniversary stream by ScarletSwordfish](https://www.youtube.com/watch?t=261&v=SKY1UJnzd9A) to see the original game being played and examined in detail!
+
 ### Prehistory
 
 Avara's beginnings date back to 1992. Juri Munkki, an interactive media design student at Helsinki University of Technology, was interested in 3D computer graphics. He first wrote a rendering library in late 1992 with the Apple Macintosh. 
