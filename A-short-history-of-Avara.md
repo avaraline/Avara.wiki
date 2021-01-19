@@ -16,11 +16,11 @@ Welch was interested in online multiplayer games as well. He encouraged Juri to 
 
 Just before release, after much of the testing and polish had already been completed, Juri added jumping into the game. This opened up a new dimension of freedom  and greatly expanded the effect of level design on the game.
 
-Unfortunately, Avara was not successful shareware. The number of licenses Ambrosia sold likely number in the hundreds.
+Unfortunately, Ambrosia's 1996 release of Avara was not successful shareware. The number of licenses Ambrosia sold likely number in the hundreds.
 
 ### Community
 
-Juri and many others played for a couple of years. A small community of dedicated fans held on to the game for much longer. Around 2001, there were several active forums, including level design communities, and a ladder that was active until 2003. There were multiple Avara Hotline servers, one of which was the beginnings of the Avaraline community.
+Juri and many others played often for a couple of years. A small community of dedicated fans held on to the game for much longer. Around 2001, there were several active forums, including level design communities, and a ladder that was active until 2003. There were even Hotline servers dedicated to Avara, one of which was the beginnings of the Avaraline community.
 
 It was around this time that Mac OS X was released. Avara was technically supported under the Classic emulation environment, but only barely--certain mouse code simply did not work the same, and greatly hindered gameplay. Ambrosia released a point update to the game around this point, an attempt at fixing some of the issues with Classic emulation.
 
