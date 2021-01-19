@@ -18,11 +18,11 @@ Quite unfortunately, Ambrosia's 1996 release of Avara was not successful sharewa
 
 ### Community
 
-Juri and many others played often for a couple of years. A small community of dedicated fans held on to the game for much longer. Around 2001, there were several active forums, including level design communities, and a ladder that was active until 2003. There were even Hotline servers dedicated to Avara, one of which was the beginnings of the Avaraline community.
+Juri and many others played often for a couple of years. A small community of dedicated fans held on to the game for much longer. Around 2001, there were several active forums, level design communities, guilds, and a ladder that was active until 2003. There were even Hotline servers dedicated to Avara, one of which eventually became the Avaraline community.
 
 It was around this time that Mac OS X was released. Avara was technically supported under the Classic emulation environment, but only barely--certain mouse code simply did not work the same, and greatly hindered gameplay. Ambrosia released a point update to the game, an attempt at fixing some of the issues with Classic emulation.
 
-However, this eventually massively shrunk the small community as players steadily upgraded their computers and were unable to run the game. After Mac OS X 10.4.11, the Classic environment was removed, and third party software was required to emulate a Mac OS 9 environment.
+This massively shrunk the small community as players steadily upgraded their computers and were unable to run the game. After Mac OS X 10.4.11, the Classic environment was removed, and third party software was required to emulate a Mac OS 9 environment.
 
 From 2005 onward, the game rarely saw more than a few players online at any single moment. Small groups of folks willing to retain Apple hardware capable of running Mac OS 9 kept Avara alive for as long as they could.
 
@@ -34,4 +34,4 @@ Some time later Avaraline reached out to Juri asking for a copy of the source of
 
 Our small group had already been attempting to rewrite the game for modern systems since around 2010. With the original source and clearance from ASW, Avaraline's Dan Watson was able to port the game to modern C++ and get it running using SDL.
 
-Now that the game can run on modern computers, Avaraline is trying to reconnect with as many of the old Avara fans as possible, to let them know that 25 years later, one of their favorite games lives on (and even plays on Windows/Linux)!
+Now that the game can run on modern computers, Avaraline is trying to reconnect with as many of the old Avara fans as possible, to let them know that 25 years later, one of their favorite games lives on (and even plays on Windows/Linux)! At the same time, we hope to bring some baseline improvements to the way Avara plays and invite new players to join us.
