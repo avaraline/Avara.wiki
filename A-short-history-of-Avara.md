@@ -26,7 +26,7 @@ It was around this time that Mac OS X was released. Avara was technically suppor
 
 However, this eventually massively shrunk the small community as players steadily upgraded their computers and were unable to run the game. After Mac OS X 10.4.11, the Classic environment was removed, and third party software was required to emulate a Mac OS 9 environment.
 
-From 2004 onward, the game rarely saw more than a few players online at any single moment. Small groups of folks willing to retain Apple hardware capable of running Mac OS 9 kept Avara alive for as long as they could.
+From 2005 onward, the game rarely saw more than a few players online at any single moment. Small groups of folks willing to retain Apple hardware capable of running Mac OS 9 kept Avara alive for as long as they could.
 
 ### Open source
 
@@ -34,6 +34,6 @@ By 2015, it was clear that Ambrosia Software experienced some trouble. Their mai
 
 Some time later Avaraline reached out to Juri asking for a copy of the source of the game. Juri was able to get clearance from Andrew to release the source code and posted it on Github in late 2017.
 
-Our group had already been attempting to rewrite the game for modern systems since around 2010. With the original source and clearance from ASW, Avaraline's Dan Watson was able to port the original code to modern C++ and get the game running with SDL.
+Our small group had already been attempting to rewrite the game for modern systems since around 2010. With the original source and clearance from ASW, Avaraline's Dan Watson was able to port the original code to modern C++ and get the game running with SDL.
 
 Now that the game can run on modern computers, Avaraline is trying to reconnect with as many of the old Avara fans as possible, to let them know that 25 years later, one of their favorite games lives on (and even plays on Windows/Linux)!
