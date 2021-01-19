@@ -2,11 +2,11 @@ a short history of avara
 
 ### Prehistory
 
-Avara's beginnings date back to 1992. Juri Munkki, the game's designer, an interactive media design student at Helsinki University of Technology, was interested in 3D computer graphics. He first wrote a polygon rendering library in late 1992 with the Apple Macintosh. 
+Avara's beginnings date back to 1992. Juri Munkki, an interactive media design student at Helsinki University of Technology, was interested in 3D computer graphics. He first wrote a rendering library in late 1992 with the Apple Macintosh. 
 
-Later, in 1994, Munkki met with several other game developers, and put together a demo of a BSP library for the Macintosh. Binary space partitioning is one way to organize 3D data and properly sort it for display on the screen. Part of the demo was driving around custom scenery built from this BSP data. For context, this was two years before Quake was released, and a cutting edge use of the time's hardware.
+In 1994, Munkki met with several other game developers, and put together a demo of a BSP library for the Macintosh. Binary space partitioning is one way to organize 3D data and properly sort it for display on the screen. Part of the demo was driving around custom scenery built from this BSP data. For context, this was two years before Quake was released, and a cutting edge use of the hardware available at the time.
 
-Several developers were interested in this demo. Munkki wrote more experiments to show to other developers, but also wanted to create a Battlezone-type tank game. 
+Several developers were interested in his demo. Munkki wrote more experiments to show other developers and publishers, one included a Battlezone-type tank game. 
 
 Juri posted a demo of his networked multiplayer tank game to comp.sys.mac.games around 1995. In his attempt to reach other shareware/freeware developers, he got in touch with Andrew Welch of Ambrosia Software, who became the publisher for Avara.
 
@@ -16,7 +16,7 @@ Welch was interested in online multiplayer games as well. He encouraged Juri to 
 
 Just before release, after much of the testing and polish had already been completed, Juri added jumping into the game. This opened up a new dimension of freedom  and greatly expanded the effect of level design on the game.
 
-Unfortunately, Ambrosia's 1996 release of Avara was not successful shareware. The number of licenses Ambrosia sold likely number in the hundreds.
+Quite unfortunately, Ambrosia's 1996 release of Avara was not successful shareware. The number of licenses Ambrosia sold likely number in the hundreds. Few people know of Avara even today, as the Macintosh specific gaming community was already niche, and Avara was quickly overshadowed within Ambrosia's own marketing by their more successful titles.
 
 ### Community
 
