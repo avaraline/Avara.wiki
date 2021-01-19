@@ -1,7 +1,6 @@
 a short history of avara
 
 ### Prehistory
-### ==========
 
 Avara's beginnings date back to 1992. Juri Munkki, the game's designer, an interactive media design student at Helsinki University of Technology, was interested in 3D computer graphics. He first wrote a polygon rendering library in late 1992 with the Apple Macintosh. 
 
@@ -12,13 +11,14 @@ Several developers were interested in this demo. Munkki wrote more experiments t
 Juri posted a demo of his networked multiplayer tank game to comp.sys.mac.games around 1995. In his attempt to reach other shareware/freeware developers, he got in touch with Andrew Welch of Ambrosia Software, who became the publisher for Avara.
 
 ### Ambrosia Software
-### =================
 
 Welch was interested in online multiplayer games as well. He encouraged Juri to make the game playable over the network, and Juri was able to hack this together in the span of a few weeks early in 1996. He was able to improve it to the point of being able to play a trans-Atlantic game with Andrew via modem, and wrote a paper on designing networked multiplayer games in 1997.
 
 Just before release, after much of the testing and polish had already been completed, Juri added jumping into the game. This opened up a new dimension of freedom  and greatly expanded the effect of level design on the game.
 
 Unfortunately, Avara was not successful shareware. The number of licenses Ambrosia sold likely number in the hundreds.
+
+### Community
 
 Juri and many others played for a couple of years. A small community of dedicated fans held on to the game for much longer. Around 2001, there were several active forums, including level design communities, and a ladder that was active until 2003. There were multiple Avara Hotline servers, one of which was the beginnings of the Avaraline community.
 
@@ -29,7 +29,6 @@ However, this eventually massively shrunk the small community as players steadil
 From 2004 onward, the game rarely saw more than a few players online at any single moment. Small groups of folks willing to retain Apple hardware capable of running Mac OS 9 kept Avara alive for as long as they could.
 
 ### Open source
-### ===========
 
 By 2015, it was clear that Ambrosia Software experienced some trouble. Their main forum and several other parts of their website went offline. The official Avara tracker, which was pretty much the only way to meet other players online, was taken down.
 
