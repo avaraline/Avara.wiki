@@ -12,9 +12,7 @@ Juri posted a demo of his networked multiplayer tank game to comp.sys.mac.games 
 
 ### Ambrosia Software
 
-Welch was interested in online multiplayer games as well. He encouraged Juri to make the game playable over the network, and Juri was able to hack this together in the span of a few weeks early in 1996. He was able to improve it to the point of being able to play a trans-Atlantic game with Andrew via modem, and wrote a paper on designing networked multiplayer games in 1997.
-
-Just before release, after much of the testing and polish had already been completed, Juri added jumping into the game. This opened up a new dimension of freedom  and greatly expanded the effect of level design on the game.
+Welch was interested in online multiplayer games as well. He encouraged Juri to make the game playable over the network, and Juri was able to hack this together in the span of a few weeks early in 1996, eventually improving it to the point of being able to play a trans-Atlantic game with Andrew via modem, and wrote a paper on designing networked multiplayer games in 1997.
 
 Quite unfortunately, Ambrosia's 1996 release of Avara was not successful shareware. The number of licenses Ambrosia sold likely number in the hundreds. Few people know of Avara even today, as the Macintosh specific gaming community was already niche, and Avara was quickly overshadowed within Ambrosia's own marketing by their more successful titles.
 
