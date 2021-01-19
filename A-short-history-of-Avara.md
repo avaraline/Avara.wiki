@@ -1,5 +1,3 @@
-a short history of avara
-
 ### Prehistory
 
 Avara's beginnings date back to 1992. Juri Munkki, an interactive media design student at Helsinki University of Technology, was interested in 3D computer graphics. He first wrote a rendering library in late 1992 with the Apple Macintosh. 
