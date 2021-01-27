@@ -25,6 +25,10 @@ On Debian based distributions of Linux, you can install the needed dependencies 
 On Arch Linux, install dependencies with
 `sudo pacman -Syu sdl2 sdl2_net sdl2_mixer glew clang rsync glbinding make git zip`
 
+On Alpine,
+`apk add sdl2-dev sdl2_net-dev glew-dev clang rsync g++ zip git`
+(`g++` is needed for the C++ standard library)
+
 Finally,
 
 `cd /path/to/avara/repo && make -j && build-master/Avara`
