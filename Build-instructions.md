@@ -22,6 +22,11 @@ On Debian based distributions of Linux, you can install the needed dependencies 
 
 `libdirectfb-dev` is an optional dependency for running headless tests.
 
+On Arch Linux, install dependencies with
+`sudo pacman -Syu sdl2 sdl2_net sdl2_mixer glew clang rsync glbinding make git zip`
+
+Finally,
+
 `cd /path/to/avara/repo && make -j && build-master/Avara`
 
 ### Apple macOS
