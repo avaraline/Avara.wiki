@@ -230,9 +230,9 @@ Object communicate between each other using messages. The message consists simpl
 
 This section of the manual describes object classes in a tabular format. Each class description begins with a line like this:
 
-Superclass | Class | Description
----|---|---
-... | ... | ...
+superclass / class | description
+------|---
+... | ...
 
 If a class is abstract, it can not be placed in the game. The names of abstract classes are placed in brackets and they are not available for placement in the game. Abstract classes are incomplete, but their non-abstract subclasses can and should be used in the game.
 
@@ -240,26 +240,26 @@ It is important to understand inheritance when you read the table of objects. Ea
 
 After the first line, a list of parameters with default value assignments for this object class are listed. Please note that default parameter values may change slightly from one version of Avara to another, so if you want to be absolutely certain of a value of a parameter, assign it in the object declaration statement instead of relying on the default. New versions of Avara may also introduce additional parameters. Old levels should still work, because default parameter values are chosen so that they are compatible with old level files.
 
-Superclass | Class | Description
------------|-------|------------
-**class** | **[actor]** | The following variables are supported by all actor types.
-`hitSound = hitSoundDefault` | | This is the resource id for the sound that the object makes when it is hit with a missile or something explodes close to it, possibly causing damage. The variable hitSoundDefault is initialized by Avara, but can be changed in the level file. Changing the default allows you to change the sound for all objects that normally make the default sound when they are hit.
-`hitVolume = 25` | | This changes the volume of the sound that is played when the object is hit. Don't change this unless you have a good reason.
-`blastSound = snBlast` | |
-`blastVolume = 40` | | Defines the sound that is played when this actor is destroyed.
-`shield = -1` | | Defines the shield for this actor. Negative numbers mean infinite shield (indestructible objects).
-`power = 0` | | The explosion damage done at a distance of 1 meter or less. From 1 meter on, the damage done is power/distance^2. The minimum damage is 1/16 units, so a mine with a blasting power of 2 will do the minimum 0.0625 units of damage at a distance of 5.6 meters.
-`team = 0` | | This assigns a team to the object. By default, most objects belong to the computer team (team zero). Changing this value may change the behavior of certain objects and can affect how scores are calculated.
+Superclass / Class | Description
+-------------------|------------
+**class** **[actor]** | The following variables are supported by all actor types.
+`hitSound = hitSoundDefault` | This is the resource id for the sound that the object makes when it is hit with a missile or something explodes close to it, possibly causing damage. The variable hitSoundDefault is initialized by Avara, but can be changed in the level file. Changing the default allows you to change the sound for all objects that normally make the default sound when they are hit.
+`hitVolume = 25` | This changes the volume of the sound that is played when the object is hit. Don't change this unless you have a good reason.
+`blastSound = snBlast` |
+`blastVolume = 40` | Defines the sound that is played when this actor is destroyed.
+`shield = -1` | Defines the shield for this actor. Negative numbers mean infinite shield (indestructible objects).
+`power = 0` | The explosion damage done at a distance of 1 meter or less. From 1 meter on, the damage done is power/distance^2. The minimum damage is 1/16 units, so a mine with a blasting power of 2 will do the minimum 0.0625 units of damage at a distance of 5.6 meters.
+`team = 0` | This assigns a team to the object. By default, most objects belong to the computer team (team zero). Changing this value may change the behavior of certain objects and can affect how scores are calculated.
 `isTarget = false` | | If isTarget is set to true, the object is considered a target by the player HUDs and the HUD indicators will light up accordingly.
-`hitMsg = 0` | |
-`killMsg = 0` | | These messages are sent when an actor has been hit or destroyed (in which case the hitMsg is also usually sent).
-`hitScore = 0` | |
-`killScore = 0` | | Points are awarded according to the power of the hit (`energy * hitScore`) or when the actor is killed.
-`shapeScale = 1` | | This variable allows you to scale any bsp shapes in an object. Note that a scaled object uses more memory than an unscaled one because certain structures can not be shared if the object scale changes.
-`yon = 0` | | This determines how distant the "yon" clipping plane of a 3D object is. The default value of 0 means that the default value (set by the user with the viewing distance) is used.
-`stepOnMsg = 0` | | This message is triggered when a player steps on this object.
-`traction = defaultTraction` | |
-`friction = defaultFriction` | | If the object can be walked on, these values define the characteristics of the walking surface. There's a section on these values near the end of the manual, after the level variables section.
+`hitMsg = 0` |
+`killMsg = 0` | These messages are sent when an actor has been hit or destroyed (in which case the hitMsg is also usually sent).
+`hitScore = 0` |
+`killScore = 0` | Points are awarded according to the power of the hit (`energy * hitScore`) or when the actor is killed.
+`shapeScale = 1` | This variable allows you to scale any bsp shapes in an object. Note that a scaled object uses more memory than an unscaled one because certain structures can not be shared if the object scale changes.
+`yon = 0` | This determines how distant the "yon" clipping plane of a 3D object is. The default value of 0 means that the default value (set by the user with the viewing distance) is used.
+`stepOnMsg = 0` | This message is triggered when a player steps on this object.
+`traction = defaultTraction` |
+`friction = defaultFriction` | If the object can be walked on, these values define the characteristics of the walking surface. There's a section on these values near the end of the manual, after the level variables section.
 
 
 **[actor]** | **[placed]** | Arc segments are used to place, rotate and color objects that belong to this class.
