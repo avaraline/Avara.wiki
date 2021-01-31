@@ -243,7 +243,6 @@ After the first line, a list of parameters with default value assignments for th
 Superclass | Class | Description
 -----------|-------|------------
 **class** | **[actor]** | The following variables are supported by all actor types.
-
 `hitSound = hitSoundDefault` | | This is the resource id for the sound that the object makes when it is hit with a missile or something explodes close to it, possibly causing damage. The variable hitSoundDefault is initialized by Avara, but can be changed in the level file. Changing the default allows you to change the sound for all objects that normally make the default sound when they are hit.
 `hitVolume = 25` | | This changes the volume of the sound that is played when the object is hit. Don't change this unless you have a good reason.
 `blastSound = snBlast` | |
