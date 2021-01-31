@@ -260,44 +260,25 @@ Superclass / Class | Description
 `stepOnMsg = 0` | This message is triggered when a player steps on this object.
 `traction = defaultTraction` |
 `friction = defaultFriction` | If the object can be walked on, these values define the characteristics of the walking surface. There's a section on these values near the end of the manual, after the level variables section.
-
-
-**[actor]** | **[placed]** | Arc segments are used to place, rotate and color objects that belong to this class.
-y = 0 The height of the object from the ground. You can think of the coordinate system as the metric system. Since the walker (or HECTOR) that the player controls is slightly under 2 metres high, placing an object at y = 1.5 would put it at about eye level. Most objects are designed to be placed on the ground.
-
-**[placed] [glow]** The actors in this class glow when they are hit, assuming their shields are set to destructible by default. Glowing actors with non-negative default shield values also use a different default shield hit sound. As usual, you can change it to whatever you want.
-
-canGlow = true (or false) The value of canGlow depends on what the default shields setting is for the subclass of [glow]. In any case, if you want an object to glow when it is hit and it isn't glowing, set 'canGlow' to true. If it is glowing when it shouldn't, set 'canGlow' to false.
-
-**[glow] [shooter]** Shooters are objects that can shoot in any direction. These currently include the "Ufo" , "Ball" and "Pill" objects.
-
-mask = allTeams
-
-watch = playerMask Similar to "Guard". See description of Guard or Ufo.
-
-activeRange = 100 This is the radius within which the shooter looks for targets to shoot at.
-
-shotPower = 0.5 Power of a single shot.
-
-burstLength = 2 How many shots can be fired in a single burst.
-
-burstSpeed = 5 How many frames between each shot in a burst
-
-burstCharge = 40 How long it takes to recharge after the first shot of a burst has been fired.
-
-**[placed] Hologram** Holograms can be used to place markings and graphics on the floors and walls and above them. Holograms are not solid, so you can walk and shoot through them.
-
-shape = bspGroundStar The default shape is a four-pointed star that is on the ground. In many cases, you want to use something more interesting. Marker white (color 254 254 254, or named "marker") is replaced with the fill color of the arc.
-
-roll = 0 You can rotate the shape around the Z axis. A bent arrow pointing left can be made to point right, if it is rolled by 180 degrees.
-
-isAmbient = false Ambient holograms can be turned off by the user to make the program run faster. If you want to decorate your level with holograms and yet those holograms are not essential to game play, it is advisable to make them ambient by setting isAmbient = true.
-
-**[glow] Solid** Solids are used when simple rectangular, axis-aligned walls are not enough. If you wanted to, you could place a sculpture of the Venus d'Milo in the middle of an Avara level. You should be aware that collision detection is only done with bounding boxes and spheres, so even complicated shapes will still behave as if they were boxes or spheres. For example you can't shoot through a donut shaped solid.
-
-shape = w1x1 The default shape is a 5 square meter wall box that is 3 meters high. Marker white (color 254 254 254, or named "marker") is replaced with the fill color of the arc.
-
-roll = 0 You can rotate the shape around the Z axis.
+**[actor]** / **[placed]** | Arc segments are used to place, rotate and color objects that belong to this class.
+`y = 0` | The height of the object from the ground. You can think of the coordinate system as the metric system. Since the walker (or HECTOR) that the player controls is slightly under 2 metres high, placing an object at y = 1.5 would put it at about eye level. Most objects are designed to be placed on the ground.
+**[placed] / [glow]** | The actors in this class glow when they are hit, assuming their shields are set to destructible by default. Glowing actors with non-negative default shield values also use a different default shield hit sound. As usual, you can change it to whatever you want.
+`canGlow = true` | (or false) The value of canGlow depends on what the default shields setting is for the subclass of [glow]. In any case, if you want an object to glow when it is hit and it isn't glowing, set 'canGlow' to true. If it is glowing when it shouldn't, set 'canGlow' to false.
+**[glow] / [shooter]** | Shooters are objects that can shoot in any direction. These currently include the "Ufo" , "Ball" and "Pill" objects.
+`mask = allTeams` | 
+`watch = playerMask` | Similar to "Guard". See description of Guard or Ufo.
+`activeRange = 100` | This is the radius within which the shooter looks for targets to shoot at.
+`shotPower = 0.5` | Power of a single shot.
+`burstLength = 2` | How many shots can be fired in a single burst.
+`burstSpeed = 5` | How many frames between each shot in a burst
+`burstCharge = 40` | How long it takes to recharge after the first shot of a burst has been fired.
+**[placed] / Hologram** | Holograms can be used to place markings and graphics on the floors and walls and above them. Holograms are not solid, so you can walk and shoot through them.
+`shape = bspGroundStar` | The default shape is a four-pointed star that is on the ground. In many cases, you want to use something more interesting. Marker white (color 254 254 254, or named "marker") is replaced with the fill color of the arc.
+`roll = 0` | You can rotate the shape around the Z axis. A bent arrow pointing left can be made to point right, if it is rolled by 180 degrees.
+`isAmbient = false` | Ambient holograms can be turned off by the user to make the program run faster. If you want to decorate your level with holograms and yet those holograms are not essential to game play, it is advisable to make them ambient by setting isAmbient = true.
+**[glow] / Solid** | Solids are used when simple rectangular, axis-aligned walls are not enough. If you wanted to, you could place a sculpture of the Venus d'Milo in the middle of an Avara level. You should be aware that collision detection is only done with bounding boxes and spheres, so even complicated shapes will still behave as if they were boxes or spheres. For example you can't shoot through a donut shaped solid.
+`shape = w1x1` | The default shape is a 5 square meter wall box that is 3 meters high. Marker white (color 254 254 254, or named "marker") is replaced with the fill color of the arc.
+`roll = 0` | You can rotate the shape around the Z axis.
 
 **Solid WallSolid** See the description for "WallDoor" to learn how a WallSolid differs from a regular Solid. Mostly useful if you want to create a destroyable wall.
 
