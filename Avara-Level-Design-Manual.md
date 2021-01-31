@@ -978,15 +978,17 @@ activeRange = 0 If you set the activeRange to something other than 0, it will be
 
 deltaY = 0 If deltaY is zero or negative, the rectangle corner rounding radius is used as the height of the yonBox. If the rectangle corners are unrounded, deltaY is "infinite" and the box area has no top or bottom limit.
 
-Other Variables
+## Other Variables
 
-Walls are created with rectangles and rounded rectangles. By default, they are all placed on ground level, but you can adjust the level of individual blocks by setting the wa variable *before* the wall is created. After each wall block, this variable is reset to zero. Here's an example:
+Walls are created with rectangles and rounded rectangles. By default, they are all placed on ground level, but you can adjust the level of individual blocks by setting the `wa` variable *before* the wall is created. After each wall block, this variable is reset to zero. Here's an example:
+
+TODO: render
 
 Note how the text is *under* the rectangle. It doesn't have to be located underneath the rectangle, but it has to come before the rectangle in order to have an effect on that rectangle.
 
-The variable wallHeight is used to control the height of walls that are made with regular (non-rounded) rectangle. It applies to any walls that are created after the parameter has been changed.
+The variable `wallHeight` is used to control the height of walls that are made with regular (non-rounded) rectangle. It applies to any walls that are created after the parameter has been changed.
 
-The baseHeight variable is added to the altitude of all walls and is not reset after each wall. If you want to have a set of walls at a certain altitude, change wb to that altitude and change it back to zero after the walls have been created. Note that it also affects all objects that inherit from the "placed" class, so if you change the baseHeight, it will affect practically all visible objects.
+The `baseHeight` variable is added to the altitude of all walls and is not reset after each wall. If you want to have a set of walls at a certain altitude, change `wb` to that altitude and change it back to zero after the walls have been created. Note that it also affects all objects that inherit from the "placed" class, so if you change the `baseHeight`, it will affect practically all visible objects.
 
 The variable wallShield sets the shield strengths for all the walls that are defined after the change. A negative shield value is indestructible. This is similar to the "shield" parameter for regular objects with the difference that once changed, it does not reset back to a default value, so you have to change it back yourself. The "wallPower" variable sets the blasting power of a wall. When a wall is destroyed, it behaves like a mine of "wallPower" power.
 
@@ -994,159 +996,122 @@ The variable "wallYon" is used to control the clipping distance of walls. See th
 
 Walls also have traction control with the variables wallTraction and wallFriction. See the section on traction control variables for more information.
 
-Level Variables and Special Messages
+## Level Variables and Special Messages
 
 Level variables do no affect a particular object, so they do not need to be inside object definitions. They affect the whole level. Here's the list of variables:
-
+```
 // Lights (default light settings are stored here)
-
 ambient = 0.4
-
 light[0].i = 0.4 light[0].a = 45 light[0].b = 20
-
 light[1].i = 0.3 light[1].a = 20 light[1].b = 200
-
 light[2].i = 0.0 light[2].a = 45 light[2].b = 90
-
 light[3].i = 0.0 light[3].a = 45 light[3].b = 180
-
+```
 There are four posible light sources in addition to ambient light. To place a lightsource, give it an intensity (the i component) between 0 and 1.0. The two angles indicate the direction that the light is coming from. The b angle is the compass reading and the a angle is the angle from the horizon. All lights are monochromatic white.
 
 Ambient light is not directional. For the most natural lighting, use some ambient light along with at least one or two directional lightsources. Directional lightsources cause a significant amount of calculations to be done, so in most circumstances you only want to use two. Using only one directional light source makes objects look quite dull on the side that is in the shadow.
 
 For each level, you should set the level designer name using the designer variable and the level information using the information variable:
-
+```
 designer = "Inigo Montoya"
-
-information = "You killed my father -Êprepare to die."
-
+information = "You killed my father--prepare to die."
+```
 There are a few special special messages in Avara. The @start message that is issued at the start of a level. It was originally designed to start ambient sounds, but can be used to start timers and all kinds of interesting logic constructs. If you need a clock, you would use a delay:
-
+```
 object Delay
-
-in[0] = @start
-
-in[1] = @clockLights
-
-out[0] = @clockLights
-
-delay = 15 // about one second
-
+    in[0] = @start
+    in[1] = @clockLights
+    out[0] = @clockLights
+    delay = 15 // about one second
 end
-
+```
 If you need to send messages to objects in a sequence, use a distributor with the above clock:
-
+```
 object Distributor
-
-out[0] = @turnOn1
-
-out[1] = @turnOn2
-
-out[2] = @turnOn3
-
-out[3] = @turnOn4
-
-in[0] = @clockLights
-
+    out[0] = @turnOn1
+    out[1] = @turnOn2
+    out[2] = @turnOn3
+    out[3] = @turnOn4
+    in[0] = @clockLights
 end
-
-The @win message is issued when in a multiplayer game the last player is left standing. This is useful for a deathmatch where everone fights everyone else. @winTeam is issued when only one team is left to battle. This is useful for team battle where you want th message to be triggered when a team has annihilated all other teams.
+```
+The `@win` message is issued when in a multiplayer game the last player is left standing. This is useful for a deathmatch where everyone fights everyone else. `@winTeam` is issued when only one team is left to battle. This is useful for team battle where you want the message to be triggered when a team has annihilated all other teams.
 
 The following variables control the special player weapons:
-
+```
 grenadePower = 2.5
-
 missilePower = 1.0
-
 missileTurnRate = 0.02
-
 missileAcceleration = 0.2
-
+```
 The following variables control the maximum amounts of weapons that a player may carry at the start of a level:
-
+```
 maxStartGrenades = 20
-
 maxStartMissiles = 10
-
 maxStartBoosts = 5
+```
+The `lives` variable controls how many lives players have at the start of a level. The default value is 3.
 
-The "lives" variable controls how many lives players have at the start of a level. The default value is 3.
+`gravity` controls the gravity on a level. The default value is 1.0.
 
-"gravity" controls the gravity on a level. The default value is 1.0.
+`friendHitMultiplier` is used when a player hits an object belonging to the same team. The default value is -1, meaning that the points are deducted from your score instead of being added. For a game where everyone is fighting everyone else, regardless of team, use a multiplier value of 1.
 
-"friendHitMultiplier" is used when a player hits an object belonging to the same team. The default value is -1, meaning that the points are deducted from your score instead of being added. For a game where everyone is fighting everyone else, regardless of team, use a multiplier value of 1.
+## Target Groups and Object Masks
 
-Target Groups and Object Masks
-
-Ufos and Guards can be made to target different kinds of objects, belonging to various different teams. The default is that they belong to the neutral (computer) team and shoot players of all other teams. The "watch" variable determines what types of objects are to be shot at. It can be a combination of: playerMask, scoutMask, robotMask, targ1, targ2, targ3, targ4, targ5 and targ6. Guards, Ufos and Parasites and other moving automatons are robots, so they have the robotMask set. Players will have the playerMask and scouts will have the scoutMask set. The "targ#" masks exist so that you can create your own classes of targets for robots to shoot at. For instance, you can have a destructible solid that a group of Ufos is trying to demolish while the player's task is to protect the target. For instance:
-
+Ufos and Guards can be made to target different kinds of objects, belonging to various different teams. The default is that they belong to the neutral (computer) team and shoot players of all other teams. The "watch" variable determines what types of objects are to be shot at. It can be a combination of: `playerMask`, `scoutMask`, `robotMask`, `targ1`, `targ2`, `targ3`, `targ4`, `targ5` and `targ6`. Guards, Ufos and Parasites and other moving automatons are robots, so they have the `robotMask` set. Players will have the `playerMask` and scouts will have the `scoutMask` set. The `targ#` masks exist so that you can create your own classes of targets for robots to shoot at. For instance, you can have a destructible solid that a group of Ufos is trying to demolish while the player's task is to protect the target. For instance:
+```
 object Solid
-
-targetGroup = targ1
-
-shape = bspShapeShip
-
-shield = 10
-
-killMsg = @playerLoses
-
+    targetGroup = targ1
+    shape = bspShapeShip
+    shield = 10
+    killMsg = @playerLoses
 end
 
 object Ufo
-
-watch = targ1 + playerMask
-
+    watch = targ1 + playerMask
 end
-
+```
 The above will create a Solid that looks like a spaceship and can be destroyed and a Ufo that is interested in destroying the spaceship or any player within its range.
 
 Note that the "mask" parameter can be used to make robot objects take sides. For instance, to make a Ufo that plays on the green side:
-
+```
 object Ufo
-
-mask = allTeams - T1
-
+    mask = allTeams - T1
 end
-
+```
 The above Ufo will shoot at any players not belonging to the green (team 1) team.
 
-Traction Control Variables
+## Traction Control Variables
 
 There are three pairs of traction control variables:
-
+```
 defaultTraction
-
 defaultFriction
 
 wallTraction = defaultTraction
-
 wallFriction = defaultFriction
 
 traction = defaultTraction
-
 friction = defaultFriction
-
+```
 The default settings control how the bare ground behaves, so if you want to change only the ground, change the default values as the last thing on the level description. If you want to change all objects along with the ground, you can change the default settings as the first thing on the level.
 
-The "traction" variable represents a speed difference between the legs and the structure that a HECTOR is standing on. Speeds slower than "traction" exhibit static friction, which means that the leg is not sliding on the surface. Anything faster and the legs will start to slip (or slide) and the friction variable is used instead.
+The `traction` variable represents a speed difference between the legs and the structure that a HECTOR is standing on. Speeds slower than `traction` exhibit static friction, which means that the leg is not sliding on the surface. Anything faster and the legs will start to slip (or slide) and the friction variable is used instead.
 
 possible values for traction and friction:
 
-Material Traction Friction
-
-Slippery ice 0.05 0.05
-
-Smooth steel 0.20 0.10
-
-Ground (default) 0.40 0.15
-
-Rough ground 0.40 0.40
+Material         | Traction | Friction
+-----------------|----------|---------
+Slippery ice     | 0.05     | 0.05
+Smooth steel     | 0.20     | 0.10
+Ground (default) | 0.40     | 0.15
+Rough ground     | 0.40     | 0.40
 
 You can set the traction or friction variables to zero, but do no set both of them to zero or the player may have a lot of difficulty getting off the slippery surface. (Of course this could be done on purpose and you would have to use missiles or grenades for propulsion.)
 
 The highest legal value for the friction variable is 1.0, although in practice you should never exceed 0.75. The smallest legal value for friction is 0. Using a negative value may produce interesting, but totally unrealistic results. Traction values can be anything, although values below 0 will be treated the same as 0. The practical range for both values seems to be from 0 to around 0.4.
 
-3D Modeling for Avara
+## 3D Modeling for Avara
 
 You can use your own 3D models in Avara levels that you create. To do so, you have to convert your 3D model files into 'BSPT'-resources. Two separate applications are provided for this purpose.
 
@@ -1172,15 +1137,16 @@ The up and down arrow control the "roll" of the object. Combined with shift, opt
 
 Clicking and dragging moves the object further or closer (up is further, down is closer).
 
-3D Wall and Floor Template Models
+## 3D Wall and Floor Template Models
 
 This is a very advanced topic. If you are just starting level design for Avara, you can probably either skim through or skip this chapter.
 
-Normally walls are represented by simple 3D boxes and thin walls (with height 0) are rectangles. You can change this behavior by changing the variables wallTemplate and floorTeamplate. Their default values are:
+Normally walls are represented by simple 3D boxes and thin walls (with height 0) are rectangles. You can change this behavior by changing the variables `wallTemplate` and `floorTeamplate`. Their default values are:
 
+```
 wallTemplate = bspStandardWall
-
 floorTemplate = bspStandardFloor
+```
 
 In addition to the obviously needed 'BSPT' resource, you can optionally also create a 'BSPS'. A template for this resource type is provided with Avara. It defines the outside dimensions of the template. A wall template should be cubical in shape. The default cube extends 0.5 meters in all directions, thus the "size" in the template is 0.5. A floor template should be "square". Note that you can round the corners, if you want, but the aspect ratios of the shapes should always be 1:1:1 and 1:1. You can make the floor templates thick: the y direction is always left unscaled/unstretched.
 
