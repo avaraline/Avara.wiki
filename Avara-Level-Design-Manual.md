@@ -250,7 +250,6 @@ Superclass | Class | Description
 `shield = -1` | | Defines the shield for this actor. Negative numbers mean infinite shield (indestructible objects).
 `power = 0` | | The explosion damage done at a distance of 1 meter or less. From 1 meter on, the damage done is power/distance^2. The minimum damage is 1/16 units, so a mine with a blasting power of 2 will do the minimum 0.0625 units of damage at a distance of 5.6 meters.
 `team = 0` | | This assigns a team to the object. By default, most objects belong to the computer team (team zero). Changing this value may change the behavior of certain objects and can affect how scores are calculated.
-
 `isTarget = false` | | If isTarget is set to true, the object is considered a target by the player HUDs and the HUD indicators will light up accordingly.
 `hitMsg = 0` | |
 `killMsg = 0` | | These messages are sent when an actor has been hit or destroyed (in which case the hitMsg is also usually sent).
