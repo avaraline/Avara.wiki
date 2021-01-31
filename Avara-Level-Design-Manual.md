@@ -1,5 +1,3 @@
-# Avara Level Design Manual
-
 ### version 1.0.0
 
 ### copyright ©1995-1996, Juri Munkki
