@@ -1,3 +1,5 @@
+
+
 ### All platforms
 The project currently requires a POSIX-like environment (which means MSYS2 on Windows), with GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), [SDL2_net](https://www.libsdl.org/projects/SDL_net/), clang, git, rsync, and make. The Makefile is multiplatform, and produces a binary at `build-<branch name>/Avara`. You should be able to change directory into the Avara repo and `make -j`.
 
@@ -31,7 +33,7 @@ On Alpine,
 
 Finally,
 
-`cd /path/to/avara/repo && make -j && build-master/Avara`
+`git clone https://github.com/avaraline/Avara && cd Avara && make -j && build-master/Avara`
 
 ### Apple macOS
 Avara _can_ be built using [Xcode](https://developer.apple.com/xcode/features/). But you can also use [Homebrew](https://brew.sh/). The bare minimum needed is the [Xcode Command Line developer tools](https://developer.apple.com/downloads/) and a working homebrew.
@@ -42,4 +44,10 @@ Now download SDL2.framework and SDL2_net.framework. To get these, go to **both**
 
 [Copy the files](https://github.com/avaraline/Avara/blob/master/.github/workflows/avara-ci.yml#L60-L65) into either `/Library/Frameworks` or `~/Library/Frameworks`.
 
-After that, you should be able to build: `cd /path/to/avara/repo && make -j`. Use `make macapp` to create an app bundle. You can provide a `SIGNING_ID` environment variable to create a signed app bundle.
+Finally, check out the repo: `git clone https://github.com/avaraline/Avara`
+
+After that, you should be able to build: `cd Avara && make -j`. 
+
+You can run the resulting build: `build-main/Avara`
+
+Alternatively, use `make macapp` to create an app bundle. You can provide a `SIGNING_ID` environment variable to create a signed app bundle. You should see Avara.app in the repo folder.
