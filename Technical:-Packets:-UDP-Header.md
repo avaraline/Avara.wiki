@@ -1,4 +1,4 @@
-The UDP Packet Header is the small structure (4 or 8 bytes) that appears at the top of every packet sent by Avara.  Here is the basic structure of the UDP Packet Header.
+The UDP Header is the small structure (4 or 8 bytes) that appears at the top of every packet sent by Avara.  Here is the basic structure of the UDP Header.
 
 | Field | Size<br/>(bytes)   | Required | Description |
 | ----- | :----------------: | :------: | :---------- |

@@ -4,8 +4,8 @@ Here's a simple illustration of a UDP Packet.  Though it's technically possible 
 
 | UDP Packet Structure |
 | :------------------: |
-| [[UDP Packet Header]]|
-| [[Command Packet]] 1 |
-| [[Command Packet]] 2 |
+| [UDP Header](./Technical:-Packets:-UDP-Header) |
+| [Command Packet](./Technical:-Packets:-Command-Packet) 1 |
+| [Command Packet](./Technical:-Packets:-Command-Packet) 2 |
 | ...                  |
-| [[Command Packet]] N |
+| [Command Packet](./Technical:-Packets:-Command-Packet) N |
