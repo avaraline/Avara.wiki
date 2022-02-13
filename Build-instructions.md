@@ -10,7 +10,7 @@ Avara does not yet support MSVC++, so the MSYS2 Mingw environment must be used.
 1. Install the [MSYS2](https://www.msys2.org/) environment. 
 2. From the Start menu, open "MSYS2 Mingw64 terminal".
 3. Update MSYS2: `pacman -Syu` As part of this process, you will need to close the terminal window, and you may need to run the command again.
-4. Once MSYS2 is up to date, run the following: `pacman --noconfirm --needed -Syuu mingw-w64-x86_64-SDL2 mingw-w64-x86_64-SDL2_net mingw-w64-x86_64-clang mingw-w64-x86_64-glbinding mingw-w64-x86_64-glew make git zip rsync`
+4. Once MSYS2 is up to date, run the following: `pacman --noconfirm --needed -Syuu mingw-w64-x86_64-SDL2 mingw-w64-x86_64-clang mingw-w64-x86_64-glbinding mingw-w64-x86_64-glew make git zip rsync`
 5. You should now be able to clone the repository: `git clone https://github.com/avaraline/Avara.git`
 6. Enter the repository: `cd Avara`
 7. Build: `make`
@@ -20,15 +20,15 @@ Avara does not yet support MSVC++, so the MSYS2 Mingw environment must be used.
 ### Linux
 On Debian based distributions of Linux, you can install the needed dependencies for building by running the following in a terminal:
 
-`apt-get -yq install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libegl1-mesa-dev libgles2-mesa-dev libsdl2-net-dev clang libdirectfb-dev git make rsync`
+`apt-get -yq install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libegl1-mesa-dev libgles2-mesa-dev clang libdirectfb-dev git make rsync`
 
 `libdirectfb-dev` is an optional dependency for running headless tests.
 
 On Arch Linux, install dependencies with
-`sudo pacman -Syu sdl2 sdl2_net sdl2_mixer glew clang rsync glbinding make git zip`
+`sudo pacman -Syu sdl2 glew clang rsync glbinding make git zip`
 
 On Alpine,
-`apk add sdl2-dev sdl2_net-dev glew-dev clang rsync g++ zip git`
+`apk add sdl2-dev glew-dev clang rsync g++ zip git`
 (`g++` is needed for the C++ standard library)
 
 Finally,
