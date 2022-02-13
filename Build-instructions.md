@@ -1,7 +1,7 @@
 
 
 ### All platforms
-The project currently requires a POSIX-like environment (which means MSYS2 on Windows), with GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), [SDL2_net](https://www.libsdl.org/projects/SDL_net/), clang, git, rsync, and make. The Makefile is multiplatform, and produces a binary at `build-<branch name>/Avara`. You should be able to change directory into the Avara repo and `make -j`.
+The project currently requires a POSIX-like environment (which means MSYS2 on Windows), with GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), clang, git, rsync, and make. The Makefile is multiplatform, and produces a binary at `build-<branch name>/Avara`. You should be able to change directory into the Avara repo and `make`.
 
 ### Windows 10
 Before you do this, try the [pre-built binaries](https://github.com/avaraline/Avara/releases/tag/0.7.0-nightly.20201230). These should work for recent versions of Windows 10. 
@@ -13,7 +13,7 @@ Avara does not yet support MSVC++, so the MSYS2 Mingw environment must be used.
 4. Once MSYS2 is up to date, run the following: `pacman --noconfirm --needed -Syuu mingw-w64-x86_64-SDL2 mingw-w64-x86_64-SDL2_net mingw-w64-x86_64-clang mingw-w64-x86_64-glbinding mingw-w64-x86_64-glew make git zip rsync`
 5. You should now be able to clone the repository: `git clone https://github.com/avaraline/Avara.git`
 6. Enter the repository: `cd Avara`
-7. Build: `make -j`
+7. Build: `make`
 8. You can now start the game with: `build-master/Avara.exe`
 9. (optional) Make a portable exe: `make winapp`
 
@@ -33,20 +33,20 @@ On Alpine,
 
 Finally,
 
-`git clone https://github.com/avaraline/Avara && cd Avara && make -j && build-master/Avara`
+`git clone https://github.com/avaraline/Avara && cd Avara && make && build-master/Avara`
 
 ### Apple macOS
 Avara _can_ be built using [Xcode](https://developer.apple.com/xcode/features/). But you can also use [Homebrew](https://brew.sh/). The bare minimum needed is the [Xcode Command Line developer tools](https://developer.apple.com/downloads/) and a working homebrew.
 
 Make sure Homebrew has the tools we need: `brew install make git rsync`
 
-Now download SDL2.framework and SDL2_net.framework. To get these, go to **both** the [SDL2 download page](https://www.libsdl.org/download-2.0.php) and the [SDL2_net download page](https://www.libsdl.org/projects/SDL_net/), and click the links under Development Libraries > Mac OS X. 
+Now download SDL2.framework. To get this, go to the [SDL2 download page](https://www.libsdl.org/download-2.0.php), and click the links under Development Libraries > Mac OS X. 
 
 [Copy the files](https://github.com/avaraline/Avara/blob/master/.github/workflows/avara-ci.yml#L60-L65) into either `/Library/Frameworks` or `~/Library/Frameworks`.
 
 Finally, check out the repo: `git clone https://github.com/avaraline/Avara`
 
-After that, you should be able to build: `cd Avara && make -j`. 
+After that, you should be able to build: `cd Avara && make`. 
 
 You can run the resulting build: `build-main/Avara`
 
