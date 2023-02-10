@@ -3,6 +3,7 @@ With the exception of the ACK packet, every Avara Packet contains 1 or more Comm
 | Field | Type               | Required       | Description |
 | ----- | :----------------: | :------------: | :---------- |
 | `serialNumber` | int16     | Yes            | Sequential number that increases by 2 for every new command packet sent out. |
+| `sendCount`    | uint8     | Yes            | Number of times this message has been sent **before**.  Zero indicates this is the first try sending this command packet.  This is used by the receiver to determine how often the first packet was lost or received out of order. |
 | `flags`        | uint8     | Yes            | Bit-mask of 8 flags that indicate which other fields are being sent. |
 | `command`      | int8      | Yes            | Command identifier. See [[Commands]] for more information. |
 | `distribution` | int16     | `flags & 0x40` | Bit-mask indicating which clients should receive this packet.  For example, the server always has an ID of 0 so if you want a message to go to the server then the `distribution` would be 0x0001.  This field suggests an upper limit of 16 players is technically possible even though it might not be viable. |
