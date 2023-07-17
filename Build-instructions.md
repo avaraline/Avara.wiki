@@ -1,7 +1,11 @@
 
 
-### All platforms
+### All Platforms
 Dependencies are GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), clang *OR* g++, git, rsync, and make. The Makefile  produces a binary at `build/Avara`. You should be able to change directory into the Avara repo and `make`.
+
+#### Build Jobs
+
+Avara has many intermediate object files. These can be built in parallel using the `-j`obs argument to `make`. This vastly speeds up the build time. We have found that the sweet spot is four or five jobs in parallel (ie. `make -j4 avara`) for most modern systems, any more does undesirable things to system load. Be careful with this argument, as leaving it blank will allow `make` to spawn as many jobs as it thinks your system can handle, which is often too many, and your computer might become unresponsive during linking.
 
 ### Windows 10
 Before you do this, try the [pre-built binaries](https://github.com/avaraline/Avara/releases/tag/0.7.0-nightly.20201230). These should work for recent versions of Windows 10. 
