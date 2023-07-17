@@ -1,7 +1,7 @@
 
 
 ### All platforms
-Dependencies are GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), clang *OR* g++, git, rsync, and make. The Makefile  produces a binary at `build-<branch name>/Avara`. You should be able to change directory into the Avara repo and `make`.
+Dependencies are GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), clang *OR* g++, git, rsync, and make. The Makefile  produces a binary at `build/Avara`. You should be able to change directory into the Avara repo and `make`.
 
 ### Windows 10
 Before you do this, try the [pre-built binaries](https://github.com/avaraline/Avara/releases/tag/0.7.0-nightly.20201230). These should work for recent versions of Windows 10. 
