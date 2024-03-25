@@ -7,10 +7,21 @@ Dependencies are GLEW, [SDL2](https://www.libsdl.org/download-2.0.php), clang *O
 
 Avara has many intermediate object files. These can be built in parallel using the `-j`obs argument to `make`. This vastly speeds up the build time. We have found that the sweet spot is four or five jobs in parallel (ie. `make -j4 avara`) for most modern systems, any more does undesirable things to system load. Be careful with this argument, as leaving it blank will allow `make` to spawn as many jobs as it thinks your system can handle, which is often too many, and your computer might become unresponsive during linking.
 
-### Windows 10
-Before you do this, try the [pre-built binaries](https://github.com/avaraline/Avara/releases/tag/0.7.0-nightly.20201230). These should work for recent versions of Windows 10. 
+### Windows
+Before you do this, try the [pre-built binaries](https://github.com/avaraline/Avara/releases/tag/0.7.0-nightly.20201230). These should work for recent versions of Windows. 
 
-Avara does not yet support MSVC++, so the MSYS2 Mingw environment must be used.
+**Visual Studio**
+
+There is a Visual Studio solution available in the `Avara.msvc` folder. You should open `Avara.sln`.
+
+To get started, first go to `Tools > Command Line > Developer PowerShell` and run `.\bin\git_version.ps1`. This will generate the `src/util/GitVersion.h` file is needed to show the git hash on the screen. On other platforms this is generated via the Makefile. VS will not automatically refresh this, so you will need to run this command again to see the hash in your built game change.
+
+After you have run the PowerShell script (or generated `src/util/GitVersion.h` by some other means), you should be able to debug both the Avara and Tests projects as run targets.
+
+**MinGW MSYS2 (deprecated)**
+
+Avara previously did not support MSVC++, so the MSYS2 Mingw environment was used. For now at least, the game will build with Visual Studio or with MSYS2 via the Makefile, but the VS build takes maintenance priority.
+
 1. Install the [MSYS2](https://www.msys2.org/) environment. This can take a while.
 2. From the Start menu, open "MSYS2 *Mingw64* terminal". 
 3. Update MSYS2: `pacman -Syu` As part of this process, you will need to close the terminal window, and you may need to run the command again.
