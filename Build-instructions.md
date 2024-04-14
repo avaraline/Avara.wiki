@@ -12,21 +12,18 @@ Before you do this, try the [pre-built binaries](https://github.com/avaraline/Av
 
 **Visual Studio**
 
-There is a Visual Studio solution available in the `Avara.msvc` folder. You should open `Avara.sln`.
+There is a Visual Studio solution available in the `Avara.msvc` folder. These instructions are for Windows 7+ (required for vcpkg).
 
-These instructions are for Windows 7+. Before you begin, you need to [set up Visual Studio](https://visualstudio.microsoft.com/vs/community/) and [install vcpkg](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started-msbuild?pivots=shell-cmd#1---set-up-vcpkg). This involves checking out a Git repo and running some commands in PowerShell, so you need [Git installed](https://git-scm.com/download/win) and probably [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4) as well. 
-
-To get started with the solution, go to `Tools > Command Line > Developer PowerShell`. First install dependencies with 
-
-`vcpkg install integrate`
-
-Next run 
-
-`..\bin\git_version.ps1` 
-
-This will generate the `src/util/GitVersion.h` file is needed to show the git hash on the screen. On other platforms this is generated via the Makefile. VS will not automatically refresh this, so you will need to run this command again to see the hash in your built game change.
-
-You should now be able to run/build/debug the project with Visual Studio normally.
+1. [Set up/fully update Visual Studio](https://visualstudio.microsoft.com/vs/community/) 
+2. [Install Git](https://git-scm.com/download/win)
+3. [Install PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4)
+4. [Install vcpkg](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started-msbuild?pivots=shell-cmd#1---set-up-vcpkg)
+5. Launch Visual Studio. Check out the project from Github, either through VS or Git.
+6. Open `Avara.msvc/Avara.sln`
+7. Go to `Tools > Command Line > Developer PowerShell`. 
+8. Install dependencies with `vcpkg install integrate`
+9. Create git hash include file with `..\bin\git_version.ps1` - This will generate the `src/util/GitVersion.h` file is needed to show the git hash on the screen. On other platforms this is generated via the Makefile. VS will not automatically refresh this, so you will need to run this command again to see the hash change in the resulting build.
+10. You can now close the PowerShell prompt and start a build/run/debug.
 
 **MinGW MSYS2 (deprecated)**
 
