@@ -14,9 +14,19 @@ Before you do this, try the [pre-built binaries](https://github.com/avaraline/Av
 
 There is a Visual Studio solution available in the `Avara.msvc` folder. You should open `Avara.sln`.
 
-To get started, first go to `Tools > Command Line > Developer PowerShell` and run `.\bin\git_version.ps1`. This will generate the `src/util/GitVersion.h` file is needed to show the git hash on the screen. On other platforms this is generated via the Makefile. VS will not automatically refresh this, so you will need to run this command again to see the hash in your built game change.
+These instructions are for Windows 7+. Before you begin, you need to [set up Visual Studio](https://visualstudio.microsoft.com/vs/community/) and [install vcpkg](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started-msbuild?pivots=shell-cmd#1---set-up-vcpkg). This involves checking out a Git repo and running some commands in PowerShell, so you need [Git installed](https://git-scm.com/download/win) and probably [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4) as well. 
 
-After you have run the PowerShell script (or generated `src/util/GitVersion.h` by some other means), you should be able to debug both the Avara and Tests projects as run targets.
+To get started with the solution, go to `Tools > Command Line > Developer PowerShell`. First install dependencies with 
+
+`vcpkg install integrate`
+
+Next run 
+
+`..\bin\git_version.ps1` 
+
+This will generate the `src/util/GitVersion.h` file is needed to show the git hash on the screen. On other platforms this is generated via the Makefile. VS will not automatically refresh this, so you will need to run this command again to see the hash in your built game change.
+
+You should now be able to run/build/debug the project with Visual Studio normally.
 
 **MinGW MSYS2 (deprecated)**
 
