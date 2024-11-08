@@ -1,7 +1,4 @@
-### version 1.0.0
-
-### copyright ©1995-1996, Juri Munkki
-
+Version 1.0.0, Copyright ©1995-1996, Juri Munkki
 # Introduction
 
 One primary consideration in the Avara design has always been to make level editing as easy as possible. No special purpose level editors are necessary, although they are quite possible to write, if standard tools are not available. Avara is a set of tools for producing several different kinds of networked games. The design is 100% object oriented, so it is easy for us to expand it, yet remain compatible with existing levels.
@@ -10,37 +7,37 @@ Avara level design may seem complicated at first, because there are so many para
 
 # Level Directory Files
 
-~~Avara levels are defined as PICT files or resources. ClarisWorksª is the recommended program for designing Avara levels, but other programs may also be used, as long as they create similar PICT files. To use PICT files, you need a level directory file where the level you edit has been declared to exist in a file. The level file has to be in the same folder as the level directory file. To use PICT resources, the level directory file must indicate that the level is loaded from a resource and the resource must be placed in the level directory file and named correctly.~~
+Avara levels are defined as PICT files or resources. *ClarisWorksª* 4.x is the recommended program for designing Avara levels, but other programs may also be used, as long as they create similar PICT files. To use PICT files, you need a level directory file where the level you edit has been declared to exist in a file. The level file has to be in the same folder as the level directory file. To use `PICT` resources, the level directory file must indicate that the level is loaded from a resource and the resource must be placed in the level directory file and named correctly.
 
-~~Level files (PICT files) are recommended for debugging and trying out levels and level resources (PICT resources) are recommended for shipping or distributing levels after they have been fully developed and debugged. With PICT files, you don't even have to quit Avara to make a change to a level. Just open the directory file into Avara and every time you make a change, reload the level from the file by clicking on it.~~
+Level files (PICT files) are recommended for debugging and trying out levels and level resources (`PICT` resources) are recommended for shipping or distributing levels after they have been fully developed and debugged. With PICT files, you don't even have to quit Avara to make a change to a level. Just open the directory file into Avara and every time you make a change, reload the level from the file by clicking on it.
 
 # Resources
 
-The level directory file contains one 'LEDI' resource with a resource id of 128. This resource serves as a directory to all the levels this file contains or accesses. In addition to this resource, the file may contain any number of 'BSPT' (Binary Space Partitioned Tree) resources for describing object shapes and any number of 'HSND' resources for compressed sounds. The only required resource is the 'LEDI' resource. If the following paragraphs seem difficult to grasp, don't worry: you may not need the informaton.
+The level directory file contains one '`LEDI`' resource with a resource id of 128. This resource serves as a directory to all the levels this file contains or accesses. In addition to this resource, the file may contain any number of '`BSPT`' (Binary Space Partitioned Tree) resources for describing object shapes and any number of '`HSND`' resources for compressed sounds. The only required resource is the '`LEDI`' resource. If the following paragraphs seem difficult to grasp, don't worry: you may not need the informaton.
 
-~~'BSPT' resources are created from DXF (AutoCADª drawing exchange file) files by running them through the BSPSplitter program and the BSPViewer program. Colors for 'BSPT' resouces are defined in a ColorLib file where DXF layer names are mapped into RGB (red, green, blue) colors. The BSPViewer program can be used to verify that visible surfaces are correctly defined in an object and correct the faults, if necessary. There's a more detailed section on 3D modeling for Avara later in this manual.~~
+'`BSPT`' resources are created from DXF (*AutoCADª* drawing exchange file) files by running them through the *BSPSplitter* program and the *BSPViewer* program. Colors for '`BSPT`' resouces are defined in a ColorLib file where DXF layer names are mapped into RGB (red, green, blue) colors. The *BSPViewer* program can be used to verify that visible surfaces are correctly defined in an object and correct the faults, if necessary. There's a more detailed section on 3D modeling for Avara later in this manual.
 
-~~Resource ID numbers between 1000 and 2999 are allowed in a level directory file. All other resource IDs are reserved for use by Avara or the system. The only exception is the 'LEDI' resource.~~
+Resource ID numbers between 1000 and 2999 are allowed in a level directory file. All other resource IDs are reserved for use by Avara or the system. The only exception is the '`LEDI`' resource.
 
 # Level Files and Resources
 
-A level file is just a drawing of the level map. The order in which the shapes are in the drawing is important. Drawing programs typically have commands such as: 'Send Behind', 'Bring Forward'. A shape that is behind another one appears before that one in a level file. Avara processes level files from back to front (the same order that they are drawn onto the screen). If this seems confusing, there's a more detailed explanation at the end of this section, along with an example.
+A level file is just a drawing of the level map. The order in which the shapes are in the drawing is important. Drawing programs typically have commands such as: '*Send Behind*', '*Bring Forward*'. A shape that is behind another one appears before that one in a level file. Avara processes level files from back to front (the same order that they are drawn onto the screen). If this seems confusing, there's a more detailed explanation at the end of this section, along with an example.
 
 The most important shape is the text shape. This is just a box of text where you type a program that Avara will then parse and execute when it loads that level. More information on the language itself is given later in this manual.
 
-If you wish to declare variables or constants for your own use in a level file, make sure that the text shape is behind all the other shapes on a level. ~~Optionally you can place the definitions in a 'TEXT' resource of ID 1000.~~ It will be loaded before any of your Level PICTs. This is in fact an ideal place to define named constants for any shape or sound resources that you may have created.
+If you wish to declare variables or constants for your own use in a level file, make sure that the text shape is behind all the other shapes on a level. Optionally you can place the definitions in a '`TEXT`' resource of ID 1000. It will be loaded before any of your Level PICTs. This is in fact an ideal place to define named constants for any shape or sound resources that you may have created.
 
 **Important**: Text objects should always be transparent. Some drawing programs implicitly place a white rectangle as a background for a solid text box. If you can't see what's behind the text, you probably have a solid rectangle there. The rectangle color will interfere with the object colors that you have set elsewhere.
 
 Filled rectangles and rounded rectangles are also important, since they are the easiest way to place walls in an Avara level. The default wall height is 3 meters, but it can be changed with the wallHeight parameter.
 
-Round cornered rectangles can be used to create walls of various heights. ~~In ClarisWorksª, if you double-click on a rectangle or a roundrect, a dialog box will prompt you to enter the radius of the corners.~~ The conversion from rounding radius is done by multiplying the diameter by the variable `pixelToThickness`. The default value for `pixelToThickness` is 1 / 8.
+Round cornered rectangles can be used to create walls of various heights. In *ClarisWorksª*, if you double-click on a rectangle or a roundrect, a dialog box will prompt you to enter the radius of the corners. The conversion from rounding radius is done by multiplying the diameter by the variable `pixelToThickness`. The default value for `pixelToThickness` is 1 / 8.
 
 This means that by default 12 pt radius is equivalent to a wall height of 3 meters. Each pt in radius is thus 25 cm (a quarter meter). Note that some drawing programs may want you to enter the rounding diameter instead of the radius. In this case, each point in diameter is 12.5 cm (one eighth of a meter).
 
 Walls can also be placed off the ground and on top of each other, to construct more complicated structures like roofed areas.
 
-Arc segments (like this: TODO) are used to indicate the position, direction and color of an object and can also be used to create quarter, half and 3/4 domes. The tip points to the direction the next object will be facing. If you want to place several objects in the exact same place, you can use the same arc segment for all of them. A good example of this would be a hologram (a 3D shape that you can walk through) combined with an object that does not have a shape (such as an reincarnation spot).
+Arc segments (like this: **TODO**: *arc drawing*) are used to indicate the position, direction and color of an object and can also be used to create quarter, half and 3/4 domes. The tip points to the direction the next object will be facing. If you want to place several objects in the exact same place, you can use the same arc segment for all of them. A good example of this would be a hologram (a 3D shape that you can walk through) combined with an object that does not have a shape (such as an reincarnation spot).
 
 Ovals are used to mark areas or to create full domes. In the current implementation, only circular areas are supported, so if the horizontal and vertical dimensions of an oval are not equal (in other words it is not a circle), the larger dimension will be used for both. In practice the areas also extend up to form a full sphere, so keep that in mind when designing a level in three dimensions. (The area may extend from one floor to another.)
 
@@ -57,21 +54,17 @@ A PICT file is a bit like a program or a cooking recipe. For instance, if you ha
 
 ```
 draw a filled rectangle with coordinates {{0,0},{200,100}}
-
 outline that same rectangle
-
 a block of text starts here
-
 draw text "Hello" with Helvetica 12 at coordinate {2,14}
-
 draw text "World" with Helvetica 12 at coordinate {2,30}
-
 text block ends
 ```
 
 That's what Avara will see. Whatever comes first ends up behind what comes after, if the graphics overlap. Visual overlap however has absolutely no significance in Avara: all that matters is the order in which the opcodes (instructions) in the picture come.
 
 The next thing you need to know is when objects are actually created. Walls are a special case: they are created when the rectangle frame frame is drawn. Other objects are usually created by writing:
+
 ```
     object Type
         parameters = expressions
@@ -242,7 +235,7 @@ After the first line, a list of parameters with default value assignments for th
 
 Superclass / Class | Description
 -------------------|------------
-**class** **[actor]** | The following variables are supported by all actor types.
+**`class [actor]`** | The following variables are supported by all actor types.
 `hitSound = hitSoundDefault` | This is the resource id for the sound that the object makes when it is hit with a missile or something explodes close to it, possibly causing damage. The variable hitSoundDefault is initialized by Avara, but can be changed in the level file. Changing the default allows you to change the sound for all objects that normally make the default sound when they are hit.
 `hitVolume = 25` | This changes the volume of the sound that is played when the object is hit. Don't change this unless you have a good reason.
 `blastSound = snBlast` |
@@ -260,11 +253,11 @@ Superclass / Class | Description
 `stepOnMsg = 0` | This message is triggered when a player steps on this object.
 `traction = defaultTraction` |
 `friction = defaultFriction` | If the object can be walked on, these values define the characteristics of the walking surface. There's a section on these values near the end of the manual, after the level variables section.
-**[actor]** / **[placed]** | Arc segments are used to place, rotate and color objects that belong to this class.
+**`[actor] / [placed]`** | Arc segments are used to place, rotate and color objects that belong to this class.
 `y = 0` | The height of the object from the ground. You can think of the coordinate system as the metric system. Since the walker (or HECTOR) that the player controls is slightly under 2 metres high, placing an object at y = 1.5 would put it at about eye level. Most objects are designed to be placed on the ground.
-**[placed] / [glow]** | The actors in this class glow when they are hit, assuming their shields are set to destructible by default. Glowing actors with non-negative default shield values also use a different default shield hit sound. As usual, you can change it to whatever you want.
+**`[placed] / [glow]`** | The actors in this class glow when they are hit, assuming their shields are set to destructible by default. Glowing actors with non-negative default shield values also use a different default shield hit sound. As usual, you can change it to whatever you want.
 `canGlow = true` | (or false) The value of canGlow depends on what the default shields setting is for the subclass of [glow]. In any case, if you want an object to glow when it is hit and it isn't glowing, set 'canGlow' to true. If it is glowing when it shouldn't, set 'canGlow' to false.
-**[glow] / [shooter]** | Shooters are objects that can shoot in any direction. These currently include the "Ufo" , "Ball" and "Pill" objects.
+**`[glow] / [shooter]`** | Shooters are objects that can shoot in any direction. These currently include the "Ufo" , "Ball" and "Pill" objects.
 `mask = allTeams` | 
 `watch = playerMask` | Similar to "Guard". See description of Guard or Ufo.
 `activeRange = 100` | This is the radius within which the shooter looks for targets to shoot at.
@@ -272,717 +265,391 @@ Superclass / Class | Description
 `burstLength = 2` | How many shots can be fired in a single burst.
 `burstSpeed = 5` | How many frames between each shot in a burst
 `burstCharge = 40` | How long it takes to recharge after the first shot of a burst has been fired.
-**[placed] / Hologram** | Holograms can be used to place markings and graphics on the floors and walls and above them. Holograms are not solid, so you can walk and shoot through them.
+**`[placed] / Hologram`** | Holograms can be used to place markings and graphics on the floors and walls and above them. Holograms are not solid, so you can walk and shoot through them.
 `shape = bspGroundStar` | The default shape is a four-pointed star that is on the ground. In many cases, you want to use something more interesting. Marker white (color 254 254 254, or named "marker") is replaced with the fill color of the arc.
 `roll = 0` | You can rotate the shape around the Z axis. A bent arrow pointing left can be made to point right, if it is rolled by 180 degrees.
 `isAmbient = false` | Ambient holograms can be turned off by the user to make the program run faster. If you want to decorate your level with holograms and yet those holograms are not essential to game play, it is advisable to make them ambient by setting isAmbient = true.
-**[glow] / Solid** | Solids are used when simple rectangular, axis-aligned walls are not enough. If you wanted to, you could place a sculpture of the Venus d'Milo in the middle of an Avara level. You should be aware that collision detection is only done with bounding boxes and spheres, so even complicated shapes will still behave as if they were boxes or spheres. For example you can't shoot through a donut shaped solid.
+**`[glow] / Solid`** | Solids are used when simple rectangular, axis-aligned walls are not enough. If you wanted to, you could place a sculpture of the Venus d'Milo in the middle of an Avara level. You should be aware that collision detection is only done with bounding boxes and spheres, so even complicated shapes will still behave as if they were boxes or spheres. For example you can't shoot through a donut shaped solid.
 `shape = w1x1` | The default shape is a 5 square meter wall box that is 3 meters high. Marker white (color 254 254 254, or named "marker") is replaced with the fill color of the arc.
 `roll = 0` | You can rotate the shape around the Z axis.
-
-**Solid WallSolid** See the description for "WallDoor" to learn how a WallSolid differs from a regular Solid. Mostly useful if you want to create a destroyable wall.
-
-**Solid FreeSolid** The FreeSolid is a bit like a WallSolid and Solid, but external impulses from shots and explosions can move them around. They primarily fly and slide on surfaces like ice cubes.
-
-shape = 0 You can use any BSP shape resource, but if you leave "shape" as 0, the last wall created will be used just as if this was a WallSolid or a WallDoor.
-
-mass = 50 Mass determines how easily the FreeSolid moves when it is hit. A heavier mass will take more power to move.
-
-customGravity = 0.12 Acceleration under standard 1.0 gravity. Note that you can control the "gravity" variable for the whole level. The acceleration for this object is calculated by gravity * customGravity.
-
-accel = 0.95 When in motion, the FreeSolid usually decelerates slowly. The default rate is 5% slowdown per frame. Changing the accel value to be closer to one will reduce the "friction". Making it smaller will increase the "friction", and the rate at which it slows. Note that FreeSolids do **not** use the friction and traction values set for different surfaces when they are sliding on those surfaces. Reasonable values for this parameter range from slightly over 0 to around 1.0 (values greater than 1.0 will make the FreeSolid accelerate until it hits something.)
-
-shotPower = 0 Like Doors, FreeSolids can cause damage if they hit you while they are moving.
-
-start = @start
-
-stop = 0
-
-status = false Use these messages to freeze and unfreeze FreeSolids. For instance, a switch might release a bridge and make it fall down. The uses are of course endless. (A bridge might fall down as soon as you touch it. Of course you can use a Door object for that, but you can't get realistic acceleration under gravity from a door.)
-
-**[shooter] Ball** The ball is like a freesolid that is attracted to a HECTOR. It can be carried by players or placed in a goal.
-
-group = -1 A ball can only be accepted by a goal, if the binary "and" of their groups is nonzero.
-
-shotPower = 0 Power of a single shot. (Balls do not shoot by default)
-
-burstLength = 3 How many shots can be fired in a single burst.
-
-burstSpeed = 5 How many frames between each shot in a burst
-
-burstCharge = 20 How long it takes to recharge after the first shot of a burst.
-
-mass = 30
-
-goalMsg = 0 Triggered when the ball locks into a goal.
-
-ejectPitch = 20 Angle at which the ball is thrown away from a HECTOR.
-
-ejectPower = 1 Speed at which it is ejected.
-
-shieldChargeRate = 0 Balls have shields that charge, although the default shields are se to -1 (infinite) and the charging is off.
-
-maxShield = -1 Max shields are set to infinite by default.
-
-shootShield = 10000 The ball will only shoot if its shield has at least this much power.
-
-grabShield = 0 The ball can only be grabbed by players if its shield is lower than this value.
-
-carryScore = 0 For each game frame, this many points are awarded to the player carrying the ball.
-
-dropEnergy = 1 Damage energy at which the ball is dropped by a player that was hit by explosions or shots. Shots that hit the ball count as well.
-
-changeHolderEnergy = 0.3 Minimum single hit damage that you have to do to the ball to consider goals after the event to be made by you. For instance, you shoot at a ball that is going towards the enemy goal and you hit it just before it enters: you get the points, if the hit was worth 0.3 in shield energy.
-
-changeOwnerTime = 0 You have to carry the ball for a certain time before it changes sides and starts shooting your enemies. Any hits that it makes are added to your score, after the ball has changed sides. Time is measured in frames.
-
-customGravity = 0.04 Acceleration under gravity.
-
-acceleration = 0.97 Similar to the FreeSolid param of the same name. Specifically the rate of slowdown per frame.
-
-**Ball Pill** Pills (for pillbox) are balls that shoot back and can be captured. The only difference is in the default parameter values. The same object is used internally for both classes.
-
-group = 0
-
-shotPower = 0.3
-
-burstLength = 4
-
-burstSpeed = 6
-
-burstCharge = 32
-
-shieldChargeRate = 0.005
-
-maxShield = 17
-
-shootShield = 15
-
-holdShieldLimit = 15
-
-customGravity = 0.12
-
-shape = bspStandardPill
-
-changeOwnerTime = 100
-
-acceleration = 0.8
-
-ejectPitch = 5
-
-ejectPower = 0.3
-
-watch = playerMask + scoutMask + robotMask
-
-**actor Goal** Goals accept balls and pills, if their group masks agree (see description for ball).
-
-group = -1
-
-roll = 0
-
-pitch = 0
-
-deltaX = 0
-
-deltaY = 1.3
-
-deltaZ = 0 The position the ball is attracted to.
-
-goalScore = 500 Score that player gets for depositing a ball in this goal. The team setting of the goal determines if the points are positive or negative.
-
-motionRange = 1.3 Attract area of goal.
-
-activeRange = 0.1 When ball enters this area, it locks in and the goal action is triggered.
-
-goalMsg = 0 Triggered when a goal is made.
-
-goalAction = goalReset What to do when ball enters. Value can be one of: goalNull (0, ball stays attached), goalDestruct (2, destroys ball), goalRelease (3, releases ball and ignores it for a while), goalReset (5, sends the ball back to its initial position as soon as there is free space there).
-
-**[glow] Ramp** Ramps are like walls, but they are tilted and you use a thick-bordered rectangle (3 point frame thickness is recommended) with an arc segment and the normal object Ramp parameters = values end to create the object.
-
-thickness You can change the thickness of the ramp by using a rounded rectangle or by changing this value.
-
-deltaY = 1 This is the difference in altitude that the ramp provides. (Look at the illustration below)
-
-The angle of the arc controls which way is up. The point of the arc points in the down direction. Note how the thickness of the ramp controls how steep it is too. Think of the deltaY parameter and the rectangle borders as a 3D box. The ramp itself fits perfectly inside this box, as long as thickness is smaller than deltaY. The thinner the ramp is, the steeper the climb itself becomes.
-
-Note that a rectangle with 0 rounding will produce a zero thickness ramp, unless you change the thickness parameter.
-
-**[glow] Mine** This is a proximity mine. It activates if a player moves close to it or if it is damaged severely enough. An activated mine can change shape or start to pulsate at a different rate After the activation period, it explodes. Any actors within a certain radius will be damaged when the mine explodes.
-
-shape = bspMine This is the primary shape for a proximity mine. This shape is used for collision and hit detection, so the alternate shape is just window dressing (so to speak).
-
-altShape = bspMineActive
-
-This is the alternate shape for a proximity mine.
-
-shield = 1 The amount of damage that the mine can take before blowing up.
-
-activateEnergy = 0.2 The amount of damage that the mine can take before it activates.
-
-activeRange = 2 The activation range of the mine. If a player comes within this distance, the mine actives.
-
-phase = 0 This is the phase that the mine starts up in at the beginning of the level. For each game frame, the phase is incremented by one. This variable is useful if you want to have a group of mines that pulsate in sequence.
-
-freq = 4 The range of the mine is checked for targets once every freq frames.
-
-activeTimer = 0 The number of frames from activation to blowing up. With this value set to zero, the mine will blow up immediately on activation. Think of this as the length of the fuse of the mine.
-
-idleShapeTimer = 20
-
-idleAltShapeTimer = 0
-
-activeShapeTimer = 2
-
-activeAltShapeTimer = 2 These variables control the speed at which the alternate and primary shape alternate. A value of zero means that the shape is not used. The default values mean that an inactive mine doesn't change shape and an active mine alternates between the primary and alternate shape every four frames.
-
-activateSound = snMineBleep
-
-activateVolume = 1
-
-blastSound = snMineBlow
-
-blastVolume = 25
-
-The activation sound starts playing when the mine is activated and is silenced when the destruct sound is played. You can set a sound loop for the activation sound so that it plays for an indeterminate period (for example a periodic beeping sound to warn that the mine has been activated). The destruct sound should be the sound of an explosion or energy burst.
-
-power = 4 The damage done at a distance of 1 meter or less. From 1 meter on, the damage done is power/distance^2. The minimum damage is 1/16 units, so a mine with a blasting power of 2 will do the minimum 0.0625 units of damage at a distance of 5.6 meters.
-
-shield = 1
-
-destructScore = 20
-
-hitScore = 5
-
-activate = 0 Message used to activcate a mine. For instance, you could set a long fuse (activeTimer) set activate = @start.
-
-start = @start
-
-stop = 0
-
-status = false
-
-**[glow] Ufo** Ufo stands for Unintelligent Flying Object. They may seem quite smart, but actually it's all instinct and no intelligence. :-) It uses happiness scores to determine what it should do. A course of action is evaluated and if it gets higher points than the current action, the new action is implemented.
-
-shape = bspUfo A funky flying saucer with two colors defined. Two color replacements can be made. The default shape uses the fill color for most parts and the outline color for the interior.
-
-mask = allTeams
-
-watch = playerMask What to watch for and shoot at. You can make Ufos that only attack scouts or that attack just about anything. For more information on what kinds of values the watch and mask can take, please see the section near the end of this manual.
-
-acceleration = 0.017 Maximum acceleration per frame. Larger numbers increase the top speed, smaller ones decrease it. The new speed = (old speed + acceleration) * 0.99
-
-checkPeriod = 45 The frequency at which the Ufo re-evaluates its position. Note that if the Ufo is shot at or collides with something, this period is significantly (and automatically) reduced.
-
-attack = 0.9 The probability that the Ufo will prefer move to a position where it can attack the target.
-
-defense = 0.5 The probability that the Ufo will choose to attack soon after it has been damaged. The actual probability is usually between attack and defense and always starts at attack. When the Ufo is hit, the probability changes towards defense. If it is left alone, it slowly returns to the attack value.
-
-activeRange = 100 This is the radius within which the Ufo looks for targets to shoot at.
-
-motionRange = 40 Range in meters that the Ufo will consider when it moves to a new position. Smaller values make the Ufo move in shorter segments.
-
-verticalRangeMin = -1
-
-verticalRangeMax = 4 Vertical range of motion from ground level.
-
-These scores are used internally by the Ufo AI to determine how good a course of action seems to it:
-
-visionScore = 1 A value relative to this score is awarded or deducted when a Ufo sees a target. When it is attacking, seeing the enemy is obviously a bonus, so this number is added. When it is defending, being visible is a bad thing, so the score is subtracted.
-
-hideScore = 0.3 If there's an interesting target close by, this score is awarded even if the target is not visible. It doesn't matter if the Ufo is attacking or defending.
-
-homeSick = 0.1 The Ufo is biased towards going back to its "home" (or original) position. Higher homeSick values will make it more eager to keep close to home.
-
-homeRange = -1 A negative homeRange value means that the algorithm only uses the "homeSick" value and keeps the Ufo in loose vicinity of its home base. For positive homeRange values, anything within "homeRange" radius from the home base is ok and doesn't affect Ufo movments, but outside that, the distance * homeSick is subtracted from the "score". A short homeRange combined with a high homeSick value will keep the Ufo close to its home base.
-
-homeBase = 0 See the description for the "Base" object to learn how Ufos can be guided through the use of this message input.
-
-shotPower = 0.5 Power of a single shot.
-
-burstLength = 2 How many shots can be fired in a single burst.
-
-burstSpeed = 5 How many frames between each shot in a burst
-
-burstCharge = 40 How long it takes to recharge after the first shot of a burst has been fired.
-
-start = @start This message activates the Ufo so that it moves around and tries to shoot its targets.
-
-stop = 0 This message stops the Ufo.
-
-status = false Initial status for Ufo (active/inactive).
-
-**[glow] Parasite** Parasites are normally dormant, but start moving towards a player if they see one. When they touch a player, they clamp on and stay attached until destroyed. Parasites draw energy from the host while clamped on.
-
-shape = bspParasite Default parasite shape is small. Two color replacements can be made. The default shape uses the fill color for most parts and the outline color for the interior.
-
-activeRange = 40 Parasites scan the area close to them for visible players. This variable defines that range.
-
-accel = 0.03 This is the acceleration/frame when moving. Friction is fixed at 5% of speed, so theoretically the top speed is accel * 0.95 / 0.05 = 0.57 meters/frame.
-
-sound = snParasiteAttach
-
-volume = 0.5 Parameters for sound that is produced when the parasite connects with a host.
-
-drain = 0.01 Energy drawn each frame. Shields are drained at half this speed.
-
-maxPower = 1 Half the energy is used to increase the energy of the parasite. When it reaches maxPower, the parasite explodes.
-
-mass = 50 When a parasite is attached, its mass reduces the maximum acceleration of the player. If a HECTOR's mass is 200 kg, a 50 kg parasite will reduce acceleration by 20%.
-
-**[glow] Guard** Guards are stationary guns that rotate to track the closest target and fire when they have a clear line to the target.
-
-shape = bspGuard This resource controls the form of the guard. Missile bolts are fired from the origin of the shape.
-
-fireMsg = 0 This message causes the guard to fire. Normally guards fire automatically when they track a target, but you can use this message to make them fire on other occasions as well.
-
-start = 0 This message activates the guard so that it starts tracking targets in its zone.
-
-stop = 0 This message makes the guard stop tracking targets. Combined with the start message, you can make guards watch for activity in a small area only.
-
-speed = 0.5 Adjusts the maximum speed at which the guard turns to track targets.
-
-shotPower = 1 Adjusts the power of the missiles that are fired. Higher numbers cause more damage to the object that they hit.
-
-freq = 30 Determines how often the guard can shoot. (In frames)
-
-watch = playerMaskGuards only track and shoot objects of certain types. playerMask and scoutMask are valid values and may be added to combine them.
-
-shield = 5
-
-destructScore = 100
-
-hitScore = 50
-
-power = 1
-
-**[placed] Dome** Domes are special in that the size of the arc and its opening angle also determine the shape. You can create quarter domes, half domes, 3/4 domes and full domes (with circles!)
-
-hasFloor = falseBy default, domes do not have floors. If you want it to have a floor (if you want to view it from underneath), set hasFloor to true.
-
-pitch = 0
-
-roll = 0 You can pitch and roll domes.
-
-**[placed] TriPyramid** A tripyramid is just a special kind of solid. Place it with an arc segment. The base of the "pyramid" is a triangle. The only thing that is special about this object is that collision detection is accurate, because the object actually consists of a corner of a cube that is rotated so that it is upright on the ground.
-
-**[glow] Door** A door can be any shape that moves when it receives an open or close message. The closed state is the default position and orientation of the object. When opened, the door tries to move from it's closed state to the open state. The open state is defined by a 3D translation and three rotation (pitch, yaw and roll).
-
-Note that you can use any BSP shape as a door. A particularly useful shape for a door is the w1x1 wall block, since you can create walls that move around.
-
-deltaX = 0
-
-deltaY = 2.6
-
-deltaZ = 0 These variables define the position of the door in its open state. The default door moves straight up.
-
-pitch = 0
-
-yaw = 0
-
-roll = 0 These variables define orientation of the object in its open state. The rotations are applied in the order they are listed here.
-
-openSpeed = 2
-
-closeSpeed = 2 To change the speed at which the door opens or closes, change these variables. The numbers are in percents/frame, so anything between 0 and 100 is valid.
-
-open = 0
-
-close = 0 These are the messages that cause the door to open and close. See the chapter on messages to get an understanding on how these variables work.
-
-didOpen = 0
-
-didClose = 0 The door sends these messages when it closes or opens completely. Useful for making perpetually moving doors.
-
-openDelay = 0
-
-closeDelay = 0 Once a message is received, the door waits for a certain number of frames before it starts to open or close.
-
-status = isClosed This is the initial state of the door. (isClosed = 0, isOpen = 1)
-
-openSound = 400
-
-closeSound = 400
-
-stopSound = 401
-
-volume = 15 The door can make a sound when it is opening, closing or stopping. The numbers are resource numbers for 'HSND' resources. You should define a sound loop for the opening and closing sounds so that the sound plays as long as the door is moving.
-
-guardDelay = 5When a door bumps into something, they move back a little and then try to resume their motion again after a few frames. You can control how many frames they move back by setting the guardDelay. If you don't want the door to move back, set it to 0. But remember that this can cause the player to become stuck between a door and a solid with no other way out except to self-destruct!
-
-shotPower = 0 Normally doors act like polite elevator doors should: if you step in their way, they'll kindly move back and forth until you are no longer in the way. If you set shotPower to something other than 0, the object that is in the way of the door will get a jolt similar to a mine blast of shotPower going off at the location of the door. This pushes the obstacle away and does some damage too.
-
-**Door Door2** This is a slightly modified version of the regular door. In addition to an "open" and closed" state, an intermediate position is also defined.
-
-middle = closed This is the middle position. A useful setting would be something like 0.5, but if you keep it at closed, you can actually change the orientation of the door when it is in the closed state.
-
-midX = 0
-
-midY = 0
-
-midZ = 0 These variables define the position of the door in its middle state. The default matches a closed door.
-
-midPitch = 0
-
-midYaw = 0
-
-midRoll = 0 These variables define orientation of the object in its middle state. The rotations are applied in the order they are listed here.
-
-**Door2 WallDoor** This is a slightly modified version of the Door2 object. It takes the last wall that was added in the game and uses that shape and location as the door shape and location. Note that the y parameter is added to the existing location of the wall, making it unnecessary to use the "wa" variable with the wall itself.
-
-**[placed] Switch** This is a solid actor with two possible shapes. Remember that you can set the shields value so that after a certain amount of damage from hits, the switch will destruct! (Or it might destruct if you hit it too hard.) If the switch destructs, it will of course not toggle.
-
-shape = bspSwitchOff
-
-altShape = shape+1 If altShape is 0, only one shape will be loaded and the switch will not change appearance when toggled.
-
-togglePower = 0 You can set a minimum missile energy level to toggle a switch. Zero means that any missile hit will toggle it.
-
-blastToggle = 1000 This is the power that is necessary to toggle the switch when the damage is caused by an explosion. If this value is set high enough, exploding objects (such as grenades, guided missiles and mines) can not be used to toggle the state of the switch. The default value is large enough to prevent the switch to be toggled in most cases. Lower this parameter only if you want explosions to affect the switch.
-
-status = false This is the initial status of the switch.
-
-hitSound = snSwitch
-
-hitVolume = 2 This sound is played when the switch changes state. If you want two different sounds, set sound to zero and use two separate sound objects.
-
-restart = true If restart is false, the switch can change state only once.
-
-out = 0
-
-out[0] = out
-
-out[1] = out The out[0]Êmessage is sent when the switch turns from on to off (from altShape to shape) and the out[1] message is sent when it turns from off to on (from shape to altShape). To set both messages at once, just modify the "out" variable.
-
-in = 0
-
-in[0]Ê= in
-
-in[1]Ê= in The message in[0] turns the switch off, in[1] turns it on. If in[0] is equal to in[1], the state is toggled each time a message is received. If the switch doesn't change state when a message is received, no outgoing message is sent. You only need the in messages to control a switch under program control.
-
-Note: If the switch states have different bounding volumes, it is possible to block a switch so that it doesn't change state when it actually should. In this case, the switch changes state as soon as it becomes unblocked. The default ON/OFF switches do not have this behavior, because their bounding volumes are identical and thus they can not become blocked.
-
-**[placed] Teleporter** Teleporters transport players between distant locations. The player enters a teleporter and if there is another one in the destination group that is vacant, is transported there.
-
-group = 0 Each teleporter belongs to a group (note that you can use @name to name groups, similarly to the way messages can be named). The group is a destination address and can be shared between several teleporters.
-
-destGroup = group If a player enters the teleporter and a teleporter from this group number is available, the player is transported to it. If several teleporters of this group are available, the one that has been used least will be selected. Usually this means that if two players enter a teleporter, they end up in different locations if there is more than one free teleporter in the destination group.
-
-shape = bspTeleporter This is the default teleporter shape. If you want an invisible teleporter, set the shape value to 0 (zero).
-
-sound = snTeleporter
-
-volume = 10 A transported player makes a sound while traveling. The sound actually moves from the source to the destination, so at very long distances, the doppler shift can be very severe if the sound is short.
-
-speed = -15 By default, the teleporter is rotating at this angular speed (in degrees) per frame. At this speed, the teleporter makes a full rotation every 24 frames. Setting the speed to 0 can help performance, but will not look quite as nice with the default shape.
-
-fragment = true For effect, the player leaves behind an imploding set of fragments and arrives with a small set of exploding parts. These of course slow things down, so if you want you can disable this option. Note that the sending teleporter controls the effect at both ends.
-
-spin = true For effect and disorientation, the player emerges from the other end spinning around. You can disable this option by setting the variable to false.
-
-win = -1 The player who enters a teleporter with a 'win' setting greater or equal to 0, wins the level and gains as many points as defined by 'win' . It is usually a good idea to use a different shape or color for the win teleporter or mark it otherwise (with a hologram, maybe). If you do not change the group variable to something else than 0, players may end up teleporting right to the end teleporter, since the end teleporter can act as a receiver just as well as any other teleporter.
-
-mask = allTeams You can prevent certain teams from being transported from a teleporter (and from winning by entering a 'win' teleporter) by changing this mask. To allow only teams 1 and 2 to use this teleporter, mask = T1+T2
-
-start = @start
-
-stop = 0
-
-status = 0 You can activate and deactivate teleporters with messages.
-
-isAmbient = false Teleporters can be used to make rotating holograms. You simply set start to 0 (to disable the teleporter), group to something you do not use (I suggest -1) and the shape and speed according to your liking. Set isAmbient to true, if the shape is not essential to game play.
-
-activeRange = 0.25 Teleporters will "energize" the player only if the player is within this range of the teleporter origin. This means that if you set this value to something big (like 2000), all the acceptable players in the game will be transported.
-
-deadRange = 0 If the player is within this range, he/she will not be transported. This is useful for forcing the player to play within a bubble. If the player is outside deadRange, but inside activeRange, he/she will be transported to wherever you want. Sort of like an invisible boundary.
-
-showAlways = false Normally the teleporter is only shown when it is active. If this is set to true, inactive teleporters look identical to active ones.
-
-hitScore = -1000000 The "hitScore" parameter has a special meaning for teleporters. You can use it as a minimum entry limit for the teleporter. This way, you can allow the player to enter when he/she has at least "hiScore" points.
-
-in = 0
-
-out = 0 Unlike "Logic" objects, both the in and out parameter are used as message outputs. The "in" message is triggered when someone is transported into this teleporter and the "out" message is triggered when someone is transported somewhere else. The "out" message is also triggered when someone wins through this teleporter.
-
-**[glow] Walker** Biped machine controlled by the user (the HECTOR). By placing these actors in the game, you specify initial positions for players who choose the same team. Alternatively you can also use "Incarnator" objects for placing Walkers, but then you do not have access to the parameters below.
-
-team = 1 Specifies the team that the player belongs to. Team numbers range from 1 to 6 with zero reserved for the neutral team. (Zero may not be used for human players.)
-
-incarnateSound = snIncarnate
-
-incarnateVolume = 12 These define the sound and volume that is used when a player is created or recreated after being destroyed.
-
-winSound = snWin
-
-winVolume = 12 These define the sound and volume that is used when the player reaches a "win" teleporter and is beamed out of the game.
-
-**[placed] Incarnator** Incarnator posts are used to recreated dead or new players. They are not visible, unless you mark the location with a hologram. If no suitable Walker objects can be found for a player at the start of a game, a new walker is created at an incarnator spot.
-
-When players are destroyed, but they have lives left, they are recreated at incarnator spots after a short delay.
-
-There should be at least one incarnator spot on every level. Otherwise dead players will remain in limbo forever.
-
-mask = allTeams You can control which teams use a particular incarnator spot. For multiple team games, you could recreate players only in their home base.
-
-status = true By default, incarnators are enabled so that they can be used for creating new players. If you have a level where game play progresses from one point to another, you may want to enable incarnation points as the player[s] progress through the level.
-
-start = open
-
-stop = close
-
-open = 0
-
-close = 0 Use the start and stop messages to enable and disable incarnators. Open and close work as well, because the default values of start and stop reference them. (In other words: use the ones you feel more comfortable usingÉit's a matter of personal preference.)
-
-**[actor] Area** Areas are used to watch for players and other actors entering and exiting circular areas. The circle preceding the object definition defines the area to be watched.
-
-watch = playerMask What to watch for (similar to Guard).
-
-mask = allTeams What teams to watch for.
-
-freq = 5 How often the area is checked.
-
-enter = 0
-
-exit = 0 Messages that are triggered on entering and exiting this area.
-
-**[actor] Field** Force fields push objects within their range in a certain direction.
-
-visible = false If this value is set to true, the shape that defines the area of the force field will be visible. Force fields are invisible by default.
-
-shape = 0 If the shape value is 0, the last wall created will be converted into the force field shape.
-
-deltaX = 0
-
-deltaY = 0.2
-
-deltaZ = 0 This is the direction in which the force field accelerates the player. Note that the actual acceleration depends on the mass of the player. Heavier players are harder to accelerate.
-
-start = @start
-
-stop = 0 You can turn the force field on and off using these messages.
-
-watch = playerMask What to watch for (similar to Guard).
-
-mask = allTeams What teams to watch for.
-
-enter = 0
-
-exit = 0 Similar to an Area object, these messages are triggered when something enters this area.
-
-speed = 0 If you are using a visible hologram as the force field, you can have the hologram spin at "speed" (degrees per frame).
-
-**Area Text** Text objects are used to place messages on the console displays of players. They can be activated by the area or a message or a combination of both.
-
-text = "text" This is the text that is shown.
-
-in = 0 This message activates this Text object. If it is zero, anyone entering the area will receive the message upon entering.
-
-showEveryone = false Only the players occupying the the area will receive the message. Here's a table of how this works with the "in" message:
-
-*showEveryone in Effect*
-
-false 0 A player entering the area will see the text
-
-false set Players within the area will see the text when the in message is received.
-
-true 0 Everyone will see the message when any player enters the area.
-
-true set Everyone will see the message whenever the in message is received.
-
-restart = 75 This is a delay in frames until this message can be shown again. Use this parameter to prevent showing the same message over and over many times when an in message might be received frequently or the player moves in an out of area bounds.
-
-wait = 0 This is a delay in frames from the time the message was triggered to the time that it will be shown. If you have a long message to show, you can break it into parts and show the parts with a delay.
-
-start = @start
-
-stop = 0
-
-status = false Enable/disable showing this message by changing the initial status and the messages.
-
-sound = snTextBlip
-
-volume = 0.25 Sound to play for this text message.
-
-align = centerAlign How to align the text. Can be: leftAlign, centerAlign or rightAlign.
-
-**[placed] Goody** Goodies are used to add to the capabilities of a player. It works similarly to a force field: a player that overlaps with the hologram will receive the prize.
-
-shape = bspGoody The default shape looks a bit like a mayan pyramid. You can control the two colors used in the shape with the fill and outline color of the arc used to place the goody. **Note the recommended color codes below for each type of goody.** Alternatively, you can use the shapes for different objects, such as bspMissile and bspGrenade to represent various powerups.
-
-altShape = 0 This shape is shown when the goody is disabled. The default value of 0 makes the goody invisible when it is not enabled.
-
-grenades = 0 Number of grenades awarded. (yellow)
-
-missiles = 0 Number of missiles awarded. (magenta)
-
-boosters = 0 Number of boosters awarded. (red)
-
-lives = 0 Number of extra lives awarded. (white)
-
-rearShield = false Set to true, if a rear shield is awarded. (?)
-
-shield = 0 Shield strength awarded. (blue)
-
-power = 0 Energy awarded. (green)
-
-boostTime = 0 An immediately activated booster is awarded. The booster lasts for boostTime frames. (red)
-
-hitScore = 0 Points are awarded for touching this goody. (Goodies can NOT be hit or destroyed.) (black)
-
-start = 0
-
-stop = 0
-
-status = true The goody can be controlled with messages and its initial status can be set with status.
-
-out = 0 The goody can trigger a message when it is taken.
-
-sound = snGoody
-
-volume = 0.5 This sound is played when the goody is taken.
-
-openSound = 0 This sound is played when the goody is enabled.
-
-closeSound = 0 This sound is played when the goody is disabled.
-
-speed = 0 Similar to teleporters (rotating speed for shapes)
-
-text = true**NOT IMPLEMENTED YET**
-
-Show a text message describing the contents of this goody when it is activated.
-
-**[placed] Sound** Sound objects can be used for a wide variety of purposes. They can either be tied to a place or you can just play any arbitrary sound at any volume. You can even play music with them.
-
-y = 10 Y coordinate of location (X and Z are determined by th last arc segment, exactly like any placed actor).
-
-isPlaced = true This sound is tied to a place. Player movements affect the way the sound is played (left/right balance, phase balance and Doppler shift).
-
-isMusic = false
-
-isAmbient = true Ambient or music sound tracks can be disabled through a menu selection by the user. A user might want to disable ambient sounds to leave more processing power for graphics, to hear non-ambient sounds more clearly or to simply save some memory. If a sound object is in any way non-essential to game play, leave the isAmbient flag set to true. If the obejct plays music that is not absolutely essential to the level, set the "isMusic" parameter to true.
-
-rate = 1 Sound playback rate relative to the default rate of the sound resource.
-
-loopCount = 0 Sound resources can contain looped sections. This variable defines how many times the looped section is played. A value of 0 is special and means that the default loop count of the sound in question is used.
-
-sound = 0 Resource id of 'HSND' resource to play.
-
-volume = 10 Sound volume for a placed sound.
-
-volume[0] = volume
-
-volume[1] = volume If the sound is not placed in a certain location, you can control the left and right volumes of the sound. Note that for a true 3D effect you should also specify a phase difference. volume[0] is the left side, volume[1] is right. Use lower volume settings than you would for placed sounds.
-
-phase = 0 The phase difference only applies to non-placed sounds (same as volume[0] and volume[1]). It has no effect on sounds that have "isPlaced" set to true. A negative phase will place the sound to the left and a positive will place it to the right. The exact number depends on the output sampling rate. Experiment with values between -100 and 100 to see how it works.
-
-restart = true If restart is true, the sound can be played again by issueing a new start command.
-
-These are the message inputs for controlling the sound:
-
-start = @start The start message obviously makes the sound start playing. By default it is set to the @start message, which is issued when the game starts.
-
-stop = 0 The stop message causes the sound to stop immediately.
-
-kill = 0 The kill message causes the sound to stop and sets restart to false so that another start message will not activate it.
-
-Logic
-
-Logic objects are not visible, but allow you to combine messages in strange and interesting ways.
-
-**[actor] [logic]** An abstract class of objects. They share the out[#] variables and restart flag
-
-out = 0
-
-out[0]Ê= out
-
-out[1]Ê= 0
-
-out[2]Ê= 0
-
-É
-
-out[9]Ê= 0 When a logic object activates, it can send up to ten messages out. To send the @openSouthWestDoor message, you would declare:
-
-out = @openSouthWestDoor
-
-restart = true If this variable is set to true, the same logic object can be used more than once. When the conditions are triggered and messages are sent out, the logic object is reset to its original condition.
-
-in = 0
-
-in[0] = in
-
-in[1] = 0
-
-in[2] = 0
-
-É
-
-in[9] = 0 You can have up to ten input messages in a logic object.
-
-**[logic] Timer** Counts frames from activation and sends message when the timer expires. Note that a new incoming message can be used to postpone an active timer. (For instance, you can create a door that stays open as long as a switch is triggered regularly.)
-
-wait = 16 Wait for 16 frames before triggering. A negative timer value indicates that the timer should start counting immediately.
-
-**[logic] Delay** Similar to Timer, but several messages can be in a sort of pipeline. If a timer receives more than one message before it activates, it will activate after "timer" frames from each activate message. One Delay logic timer can have up to 32 delayed messages queued.
-
-If you need a one-shot timer, set restart to false. New messages that arrive after the first one will no delay the triggering any further, because they will be queued.
-
-wait = 16 Delay in frames.
-
-**[logic] And** All defined in[#] ports have to become true before this logic object activates.
-
-**[logic] Counter** Counts incoming messages. A message on any input port is counted and when the count is reached, the out messages are sent.
-
-n = 1 Count to active. With this setting and the restart value set to "true", the Counter object effectively acts as an "or" gate.
-
-**[logic] Distributor** Each activation activates a different out[#] message. The first time it's out[0], then out[1], out[2] and out[3].
-
-Any undefined (0) out[#] messages are simply skipped. At least one has to be defined, of course. If the restart option is true, (it is set by default) after out[3]Êhas been triggered, the next one is out[0]Êagain.
-
-**[logic] Base** This is a very special logic object. It has a location, so it uses the 'y' and 'baseHeight' variables and it has to be associated with an arc segment. When it receives an 'in' message, it sends an immediate message for each 'out' that has been defined. In this respect, it's a lot like an "Or" object, so it can be used as such. Ufo objects can detect a message coming from a "Base" object and they will change their home base to the location of the base object.
-
-The idea is that you can make a Ufo object travel a route or change destination by using Base objects combined with the "homeBase" variable of the Ufo.
-
-Adjusters
+**`Solid WallSolid`** | See the description for "WallDoor" to learn how a WallSolid differs from a regular Solid. Mostly useful if you want to create a destroyable wall.
+**`Solid FreeSolid`** | The FreeSolid is a bit like a WallSolid and Solid, but external impulses from shots and explosions can move them around. They primarily fly and slide on surfaces like ice cubes.
+`shape = 0` | You can use any BSP shape resource, but if you leave "shape" as 0, the last wall created will be used just as if this was a WallSolid or a WallDoor.
+`mass = 50` | Mass determines how easily the FreeSolid moves when it is hit. A heavier mass will take more power to move.
+`customGravity = 0.12` | Acceleration under standard 1.0 gravity. Note that you can control the "gravity" variable for the whole level. The acceleration for this object is calculated by gravity * customGravity.
+`accel = 0.95` | When in motion, the FreeSolid usually decelerates slowly. The default rate is 5% slowdown per frame. Changing the accel value to be closer to one will reduce the "friction". Making it smaller will increase the "friction", and the rate at which it slows. 
+ | Note that FreeSolids do **not** use the friction and traction values set for different surfaces when they are sliding on those surfaces. 
+ | Reasonable values for this parameter range from slightly over 0 to around 1.0 (values greater than 1.0 will make the FreeSolid accelerate until it hits something.)
+`shotPower = 0` | Like Doors, FreeSolids can cause damage if they hit you while they are moving.
+`start = @start` | 
+`stop = 0` | 
+`status = false` | Use these messages to freeze and unfreeze FreeSolids. For instance, a switch might release a bridge and make it fall down. The uses are of course endless. (A bridge might fall down as soon as you touch it. Of course you can use a Door object for that, but you can't get realistic acceleration under gravity from a door.)
+
+Superclass / Class | Description
+-------------------|------------
+**`[shooter] Ball`** | The ball is like a freesolid that is attracted to a HECTOR. It can be carried by players or placed in a goal.
+`group = -1` | A ball can only be accepted by a goal, if the binary "and" of their groups is nonzero.
+`shotPower = 0` | Power of a single shot. (Balls do not shoot by default)
+`burstLength = 3` | How many shots can be fired in a single burst.
+`burstSpeed = 5` | How many frames between each shot in a burst
+`burstCharge = 20` | How long it takes to recharge after the first shot of a burst.
+`mass = 30` |
+`goalMsg = 0` | Triggered when the ball locks into a goal.
+`ejectPitch = 20` | Angle at which the ball is thrown away from a HECTOR.
+`ejectPower = 1` | Speed at which it is ejected.
+`shieldChargeRate = 0` | Balls have shields that charge, although the default shields are se to -1 (infinite) and the charging is off.
+`maxShield = -1` | Max shields are set to infinite by default.
+`shootShield = 10000` | The ball will only shoot if its shield has at least this much power.
+`grabShield = 0` | The ball can only be grabbed by players if its shield is lower than this value.
+`carryScore = 0` | For each game frame, this many points are awarded to the player carrying the ball.
+`dropEnergy = 1` | Damage energy at which the ball is dropped by a player that was hit by explosions or shots. Shots that hit the ball count as well.
+`changeHolderEnergy = 0.3` | Minimum single hit damage that you have to do to the ball to consider goals after the event to be made by you. For instance, you shoot at a ball that is going towards the enemy goal and you hit it just before it enters: you get the points, if the hit was worth 0.3 in shield energy.
+`changeOwnerTime = 0` | You have to carry the ball for a certain time before it changes sides and starts shooting your enemies. Any hits that it makes are added to your score, after the ball has changed sides. Time is measured in frames.
+`customGravity = 0.04` | Acceleration under gravity.
+`acceleration = 0.97` | Similar to the FreeSolid param of the same name. Specifically the rate of slowdown per frame.
+
+Superclass / Class | Description
+-------------------|------------
+**`Ball Pill`** | Pills (for pillbox) are balls that shoot back and can be captured. The only difference is in the default parameter values. The same object is used internally for both classes.
+`group = 0` |
+`shotPower = 0.3` |
+`burstLength = 4` |
+`burstSpeed = 6` |
+`burstCharge = 32` |
+`shieldChargeRate = 0.005` |
+`maxShield = 17` |
+`shootShield = 15` |
+`holdShieldLimit = 15` |
+`customGravity = 0.12` |
+`shape = bspStandardPill`|
+`changeOwnerTime = 100` |
+`acceleration = 0.8` |
+`ejectPitch = 5` |
+`ejectPower = 0.3` |
+`watch = ...` |  Default: `playerMask + scoutMask + robotMask` 
+**`actor Goal`** | Goals accept balls and pills, if their group masks agree (see description for ball).
+`group = -1` |
+`roll = 0` |
+`pitch = 0` |
+`deltaX = 0` |
+`deltaY = 1.3` |
+`deltaZ = 0` | The position the ball is attracted to.
+`goalScore = 500` | Score that player gets for depositing a ball in this goal. The team setting of the goal determines if the points are positive or negative.
+`motionRange = 1.3` | Attract area of goal.
+`activeRange = 0.1` | When ball enters this area, it locks in and the goal action is triggered.
+`goalMsg = 0` | Triggered when a goal is made.
+`goalAction = goalReset` | What to do when ball enters. Value can be one of: `goalNull` (0, ball stays attached), `goalDestruct` (2, destroys ball), `goalRelease` (3, releases ball and ignores it for a while), `goalReset` (5, sends the ball back to its initial position as soon as there is free space there).
+
+Superclass / Class | Description
+-------------------|------------
+**`[glow] Ramp`** | Ramps are like walls, but they are tilted and you use a thick-bordered rectangle (_3 point frame thickness is recommended_) **with** an arc segment, and the normal `object Ramp ... end` to create the object.
+`thickness` | You can change the thickness of the ramp by using a rounded rectangle or by changing this value.
+`deltaY = 1` | This is the difference in altitude that the ramp provides. The angle of the arc controls which way is up. The point of the arc points in the down direction. Note how the thickness of the ramp controls how steep it is too. 
+ | Think of the `deltaY` parameter and the rectangle borders as a 3D box. The ramp itself fits perfectly inside this box, as long as thickness is smaller than `deltaY`. The thinner the ramp is, the steeper the climb itself becomes. 
+ | Note that a rectangle with 0 rounding will produce a zero thickness ramp, unless you change the thickness parameter.
+**`[glow] Mine`** | This is a proximity mine. It activates if a player moves close to it or if it is damaged severely enough. An activated mine can change shape or start to pulsate at a different rate After the activation period, it explodes. Any actors within a certain radius will be damaged when the mine explodes.
+`shape = bspMine` | This is the primary shape for a proximity mine. This shape is used for collision and hit detection, so the alternate shape is just window dressing (so to speak).
+`altShape = bspMineActive` | This is the alternate shape for a proximity mine.
+`shield = 1` | The amount of damage that the mine can take before blowing up.
+`activateEnergy = 0.2` | The amount of damage that the mine can take before it activates.
+`activeRange = 2` | The activation range of the mine. If a player comes within this distance, the mine actives.
+`phase = 0` | This is the phase that the mine starts up in at the beginning of the level. For each game frame, the phase is incremented by one. This variable is useful if you want to have a group of mines that pulsate in sequence.
+`freq = 4` | The range of the mine is checked for targets once every freq frames.
+`activeTimer = 0` | The number of frames from activation to blowing up. With this value set to zero, the mine will blow up immediately on activation. Think of this as the length of the fuse of the mine.
+`idleShapeTimer = 20` |
+`idleAltShapeTimer = 0` |
+`activeShapeTimer = 2` |
+`activeAltShapeTimer = 2` | These variables control the speed at which the alternate and primary shape alternate. A value of zero means that the shape is not used. The default values mean that an inactive mine doesn't change shape and an active mine alternates between the primary and alternate shape every four frames.
+`activateSound = snMineBleep` | The activation sound starts playing when the mine is activated and is silenced when the destruct sound is played.
+`activateVolume = 1` |
+`blastSound = snMineBlow` | The destruct sound should be the sound of an explosion or energy burst.
+`blastVolume = 25` | You can set a sound loop for the activation sound so that it plays for an indeterminate period (for example a periodic beeping sound to warn that the mine has been activated).
+`power = 4` | The damage done at a distance of 1 meter or less. From 1 meter on, the damage done is `power/distance^2`. The minimum damage is 1/16 units, so a mine with a blasting power of 2 will do the minimum 0.0625 units of damage at a distance of 5.6 meters.
+`shield = 1` |
+`destructScore = 20` |
+`hitScore = 5` |
+`activate = 0` | Message used to activcate a mine. For instance, you could set a long fuse (activeTimer) set `activate = @start`.
+`start = @start` |
+`stop = 0` |
+`status = false` |
+**`[glow] Ufo`** | Ufo stands for Unintelligent Flying Object. They may seem quite smart, but actually it's all instinct and no intelligence. :-) It uses happiness scores to determine what it should do. A course of action is evaluated and if it gets higher points than the current action, the new action is implemented.
+`shape = bspUfo` | A funky flying saucer with two colors defined. Two color replacements can be made. The default shape uses the fill color for most parts and the outline color for the interior.
+`mask = allTeams` |
+`watch = playerMask` | What to watch for and shoot at. You can make Ufos that only attack scouts or that attack just about anything. For more information on what kinds of values the watch and mask can take, please see the section near the end of this manual.
+`acceleration = 0.017` | Maximum acceleration per frame. Larger numbers increase the top speed, smaller ones decrease it. The new speed = (old speed + acceleration) * 0.99
+`checkPeriod = 45` | The frequency at which the Ufo re-evaluates its position. Note that if the Ufo is shot at or collides with something, this period is significantly (and automatically) reduced.
+`attack = 0.9` | The probability that the Ufo will prefer move to a position where it can attack the target.
+`defense = 0.5` | The probability that the Ufo will choose to attack soon after it has been damaged. The actual probability is usually between attack and defense and always starts at attack. When the Ufo is hit, the probability changes towards defense. If it is left alone, it slowly returns to the attack value.
+`activeRange = 100` | This is the radius within which the Ufo looks for targets to shoot at.
+`motionRange = 40` | Range in meters that the Ufo will consider when it moves to a new position. Smaller values make the Ufo move in shorter segments.
+`verticalRangeMin = -1` |
+`verticalRangeMax = 4` | Vertical range of motion from ground level.
+ | These scores are used internally by the Ufo AI to determine how good a course of action seems to it:
+`visionScore = 1` | A value relative to this score is awarded or deducted when a Ufo sees a target. When it is attacking, seeing the enemy is obviously a bonus, so this number is added. When it is defending, being visible is a bad thing, so the score is subtracted.
+`hideScore = 0.3` | If there's an interesting target close by, this score is awarded even if the target is not visible. It doesn't matter if the Ufo is attacking or defending.
+`homeSick = 0.1` | The Ufo is biased towards going back to its "home" (or original) position. Higher homeSick values will make it more eager to keep close to home.
+`homeRange = -1` | A negative homeRange value means that the algorithm only uses the "homeSick" value and keeps the Ufo in loose vicinity of its home base. For positive homeRange values, anything within "homeRange" radius from the home base is ok and doesn't affect Ufo movments, but outside that, the distance * homeSick is subtracted from the "score". A short homeRange combined with a high homeSick value will keep the Ufo close to its home base.
+`homeBase = 0` | See the description for the "Base" object to learn how Ufos can be guided through the use of this message input.
+`shotPower = 0.5` | Power of a single shot.
+`burstLength = 2` | How many shots can be fired in a single burst.
+`burstSpeed = 5` | How many frames between each shot in a burst
+`burstCharge = 40` | How long it takes to recharge after the first shot of a burst has been fired.
+`start = @start` | This message activates the Ufo so that it moves around and tries to shoot its targets.
+`stop = 0` | This message stops the Ufo.
+`status = false` | Initial status for Ufo (active/inactive).
+**`[glow] Parasite`** | Parasites are normally dormant, but start moving towards a player if they see one. When they touch a player, they clamp on and stay attached until destroyed. Parasites draw energy from the host while clamped on.
+`shape = bspParasite` | Default parasite shape is small. Two color replacements can be made. The default shape uses the fill color for most parts and the outline color for the interior.
+`activeRange = 40` | Parasites scan the area close to them for visible players. This variable defines that range.
+`accel = 0.03` | This is the acceleration/frame when moving. Friction is fixed at 5% of speed, so theoretically the top speed is accel * 0.95 / 0.05 = 0.57 meters/frame.
+`sound = snParasiteAttach` |
+`volume = 0.5` | Parameters for sound that is produced when the parasite connects with a host.
+`drain = 0.01` | Energy drawn each frame. Shields are drained at half this speed.
+`maxPower = 1` | Half the energy is used to increase the energy of the parasite. When it reaches maxPower, the parasite explodes.
+`mass = 50` | When a parasite is attached, its mass reduces the maximum acceleration of the player. If a HECTOR's mass is 200 kg, a 50 kg parasite will reduce acceleration by 20%.
+**`[glow] Guard`** | Guards are stationary guns that rotate to track the closest target and fire when they have a clear line to the target.
+`shape = bspGuard` | This resource controls the form of the guard. Missile bolts are fired from the origin of the shape.
+`fireMsg = 0` | This message causes the guard to fire. Normally guards fire automatically when they track a target, but you can use this message to make them fire on other occasions as well.
+`start = 0` | This message activates the guard so that it starts tracking targets in its zone.
+`stop = 0` | This message makes the guard stop tracking targets. Combined with the start message, you can make guards watch for activity in a small area only.
+`speed = 0.5` | Adjusts the maximum speed at which the guard turns to track targets.
+`shotPower = 1` | Adjusts the power of the missiles that are fired. Higher numbers cause more damage to the object that they hit.
+`freq = 30` | Determines how often the guard can shoot. (In frames)
+`watch = playerMaskGuards` | only track and shoot objects of certain types. playerMask and scoutMask are valid values and may be added to combine them.
+`shield = 5` |
+`destructScore = 100` |
+`hitScore = 50` |
+`power = 1` |
+**`[placed] Dome`** | Domes are special in that the size of the arc and its opening angle also determine the shape. You can create quarter domes, half domes, 3/4 domes and full domes (with circles!)
+`hasFloor = false` | By default, domes do not have floors. If you want it to have a floor (if you want to view it from underneath), set hasFloor to true.
+`pitch = 0` |
+`roll = 0` | You can pitch and roll domes.
+**`[placed] TriPyramid`** | A tripyramid is just a special kind of solid. Place it with an arc segment. The base of the "pyramid" is a triangle. The only thing that is special about this object is that collision detection is accurate, because the object actually consists of a corner of a cube that is rotated so that it is upright on the ground.
+**`[glow] Door`** | A door can be any shape that moves when it receives an open or close message. The closed state is the default position and orientation of the object. When opened, the door tries to move from it's closed state to the open state. The open state is defined by a 3D translation and three rotation (pitch, yaw and roll). Note that you can use *any* BSP shape as a door. A particularly useful shape for a door is the w1x1 wall block, since you can create walls that move around.
+`deltaX = 0` |
+`deltaY = 2.6` |
+`deltaZ = 0` | These variables define the position of the door in its open state. The default door moves straight up.
+`pitch = 0` |
+`yaw = 0` |
+`roll = 0` | These variables define orientation of the object in its open state. The rotations are applied in the order they are listed here.
+`openSpeed = 2` |
+`closeSpeed = 2` | To change the speed at which the door opens or closes, change these variables. The numbers are in percents/frame, so anything between 0 and 100 is valid.
+`open = 0` |
+`close = 0` | These are the messages that cause the door to open and close. See the chapter on messages to get an understanding on how these variables work.
+`didOpen = 0` |
+`didClose = 0` | The door sends these messages when it closes or opens completely. Useful for making perpetually moving doors.
+`openDelay = 0` |
+`closeDelay = 0` | Once a message is received, the door waits for a certain number of frames before it starts to open or close.
+`status = isClosed` | This is the initial state of the door. (`isClosed = 0, isOpen = 1`)
+`openSound = 400` |
+`closeSound = 400` |
+`stopSound = 401` |
+`volume = 15` | The door can make a sound when it is opening, closing or stopping. The numbers are resource numbers for 'HSND' resources. You should define a sound loop for the opening and closing sounds so that the sound plays as long as the door is moving.
+`guardDelay = 5` | When a door bumps into something, they move back a little and then try to resume their motion again after a few frames. You can control how many frames they move back by setting the `guardDelay`. If you don't want the door to move back, set it to 0. But remember that this can cause the player to become stuck between a door and a solid with no other way out except to self-destruct!
+`shotPower = 0` | Normally doors act like polite elevator doors should: if you step in their way, they'll kindly move back and forth until you are no longer in the way. If you set `shotPower` to something other than 0, the object that is in the way of the door will get a jolt similar to a mine blast of `shotPower` going off at the location of the door. This pushes the obstacle away and does some damage too.
+**`Door Door2`** | This is a slightly modified version of the regular door. In addition to an "open" and closed" state, an intermediate position is also defined.
+`middle = closed` | This is the middle position. A useful setting would be something like 0.5, but if you keep it at `closed`, you can actually change the orientation of the door when it is in the `closed` state.
+`midX = 0` |
+`midY = 0` |
+`midZ = 0` | These variables define the position of the door in its middle state. The default matches a closed door.
+`midPitch = 0` |
+`midYaw = 0` |
+`midRoll = 0` | These variables define orientation of the object in its middle state. The rotations are applied in the order they are listed here.
+**`Door2 WallDoor`** | This is a slightly modified version of the `Door2` object. It takes the last wall that was added in the game and uses that shape and location as the door shape and location. Note that the y parameter is added to the existing location of the wall, making it unnecessary to use the `wa` variable with the wall itself.
+**`[placed] Switch`** | This is a solid actor with two possible shapes. Remember that you can set the shields value so that after a certain amount of damage from hits, the switch will destruct! (Or it might destruct if you hit it too hard.) If the switch destructs, it will of course not toggle.
+`shape = bspSwitchOff` |
+`altShape = shape+1` | If altShape is 0, only one shape will be loaded and the switch will not change appearance when toggled.
+`togglePower = 0` | You can set a minimum missile energy level to toggle a switch. Zero means that any missile hit will toggle it.
+`blastToggle = 1000` | This is the power that is necessary to toggle the switch when the damage is caused by an explosion. If this value is set high enough, exploding objects (such as grenades, guided missiles and mines) can not be used to toggle the state of the switch. The default value is large enough to prevent the switch to be toggled in most cases. Lower this parameter only if you want explosions to affect the switch.
+`status = false` | This is the initial status of the switch.
+`hitSound = snSwitch` |
+`hitVolume = 2` | This sound is played when the switch changes state. If you want two different sounds, set sound to zero and use two separate sound objects.
+`restart = true` | If restart is false, the switch can change state only once.
+`out = 0` |
+`out[0] = out` |
+`out[1] = out` | The `out[0]` message is sent when the switch turns from on to off (from `altShape` to `shape`) and the `out[1]` message is sent when it turns from off to on (from `shape` to `altShape`). To set both messages at once, just modify the `out` variable.
+`in = 0` |
+`in[0] = in` |
+`in[1] = in` | The message `in[0]` turns the switch off, `in[1]` turns it on. If `in[0]` is equal to `in[1]`, the state is toggled each time a message is received. If the switch doesn't change state when a message is received, no outgoing message is sent. You only need the in messages to control a switch under program control. 
+| Note: If the switch states have different bounding volumes, it is possible to block a switch so that it doesn't change state when it actually should. In this case, the switch changes state as soon as it becomes unblocked. The default ON/OFF switches do not have this behavior, because their bounding volumes are identical and thus they can not become blocked.
+**`[placed] Teleporter`** | Teleporters transport players between distant locations. The player enters a teleporter and if there is another one in the destination group that is vacant, is transported there.
+`group = 0` | Each teleporter belongs to a group (note that you can use `@name` to name groups, similarly to the way messages can be named). The group is a destination address and can be shared between several teleporters.
+`destGroup = group` | If a player enters the teleporter and a teleporter from this group number is available, the player is transported to it. If several teleporters of this group are available, the one that has been used least will be selected. Usually this means that if two players enter a teleporter, they end up in different locations if there is more than one free teleporter in the destination group.
+`shape = bspTeleporter` | This is the default teleporter shape. If you want an invisible teleporter, set the shape value to 0 (zero).
+`sound = snTeleporter` |
+`volume = 10` | A transported player makes a sound while traveling. The sound actually moves from the source to the destination, so at very long distances, the doppler shift can be very severe if the sound is short.
+`speed = -15` | By default, the teleporter is rotating at this angular speed (in degrees) per frame. At this speed, the teleporter makes a full rotation every 24 frames. Setting the speed to 0 can help performance, but will not look quite as nice with the default shape.
+`fragment = true` | For effect, the player leaves behind an imploding set of fragments and arrives with a small set of exploding parts. These of course slow things down, so if you want you can disable this option. Note that the sending teleporter controls the effect at both ends.
+`spin = true` | For effect and disorientation, the player emerges from the other end spinning around. You can disable this option by setting the variable to false.
+`win = -1` | The player who enters a teleporter with a 'win' setting greater or equal to 0, wins the level and gains as many points as defined by 'win' . It is usually a good idea to use a different shape or color for the win teleporter or mark it otherwise (with a hologram, maybe). If you do not change the group variable to something else than 0, players may end up teleporting right to the end teleporter, since the end teleporter can act as a receiver just as well as any other teleporter.
+`mask = allTeams` | You can prevent certain teams from being transported from a teleporter (and from winning by entering a 'win' teleporter) by changing this mask. To allow only teams 1 and 2 to use this teleporter, `mask = T1+T2` |
+`start = @start` |
+`stop = 0` |
+`status = 0` | You can activate and deactivate teleporters with messages.
+`isAmbient = false` | Teleporters can be used to make rotating holograms. You simply set start to 0 (to disable the teleporter), group to something you do not use (I suggest -1) and the shape and speed according to your liking. Set isAmbient to true, if the shape is not essential to game play.
+`activeRange = 0.25` | Teleporters will "energize" the player only if the player is within this range of the teleporter origin. This means that if you set this value to something big (like 2000), all the acceptable players in the game will be transported.
+`deadRange = 0` | If the player is within this range, he/she will not be transported. This is useful for forcing the player to play within a bubble. If the player is outside deadRange, but inside activeRange, he/she will be transported to wherever you want. Sort of like an invisible boundary.
+`showAlways = false` | Normally the teleporter is only shown when it is active. If this is set to true, inactive teleporters look identical to active ones.
+`hitScore = -1000000` | The "hitScore" parameter has a special meaning for teleporters. You can use it as a minimum entry limit for the teleporter. This way, you can allow the player to enter when he/she has at least "hiScore" points.
+`in = 0` |
+`out = 0` | Unlike "Logic" objects, both the in and out parameter are used as message outputs. The "in" message is triggered when someone is transported into this teleporter and the "out" message is triggered when someone is transported somewhere else. The "out" message is also triggered when someone wins through this teleporter.
+**`[glow] Walker`** | Biped machine controlled by the user (the HECTOR). By placing these actors in the game, you specify initial positions for players who choose the same team. Alternatively you can also use "Incarnator" objects for placing Walkers, but then you do not have access to the parameters below.
+`team = 1` | Specifies the team that the player belongs to. Team numbers range from 1 to 6 with zero reserved for the neutral team. (Zero may not be used for human players.)
+`incarnateSound = snIncarnate` |
+`incarnateVolume = 12` | These define the sound and volume that is used when a player is created or recreated after being destroyed.
+`winSound = snWin` |
+`winVolume = 12` | These define the sound and volume that is used when the player reaches a "win" teleporter and is beamed out of the game.
+**`[placed] Incarnator`** | Incarnator posts are used to recreated dead or new players. They are not visible, unless you mark the location with a hologram. If no suitable Walker objects can be found for a player at the start of a game, a new walker is created at an incarnator spot.
+ | When players are destroyed, but they have lives left, they are recreated at incarnator spots after a short delay.
+ | There should be at least one incarnator spot on every level. Otherwise dead players will remain in limbo forever.
+`mask = allTeams` | You can control which teams use a particular incarnator spot. For multiple team games, you could recreate players only in their home base.
+`status = true` | By default, incarnators are enabled so that they can be used for creating new players. If you have a level where game play progresses from one point to another, you may want to enable incarnation points as the player[s] progress through the level.
+`start = open` |
+`stop = close` |
+`open = 0` |
+`close = 0` | Use the start and stop messages to enable and disable incarnators. Open and close work as well, because the default values of start and stop reference them. (In other words: use the ones you feel more comfortable usingÉit's a matter of personal preference.)
+**`[actor] Area`** | Areas are used to watch for players and other actors entering and exiting circular areas. The circle preceding the object definition defines the area to be watched.
+`watch = playerMask` | What to watch for (similar to Guard).
+`mask = allTeams` | What teams to watch for.
+`freq = 5` | How often the area is checked.
+`enter = 0` |
+`exit = 0` | Messages that are triggered on entering and exiting this area.
+**`[actor] Field`** | Force fields push objects within their range in a certain direction.
+`visible = false` | If this value is set to true, the shape that defines the area of the force field will be visible. Force fields are invisible by default.
+`shape = 0` | If the shape value is 0, the last wall created will be converted into the force field shape.
+`deltaX = 0` |
+`deltaY = 0.2` |
+`deltaZ = 0` | This is the direction in which the force field accelerates the player. Note that the actual acceleration depends on the mass of the player. Heavier players are harder to accelerate.
+`start = @start` |
+`stop = 0` | You can turn the force field on and off using these messages.
+`watch = playerMask` | What to watch for (similar to Guard).
+`mask = allTeams` | What teams to watch for.
+`enter = 0` | 
+`exit = 0` | Similar to an Area object, these messages are triggered when something enters this area.
+`speed = 0` | If you are using a visible hologram as the force field, you can have the hologram spin at "speed" (degrees per frame).
+**`Area Text`** | Text objects are used to place messages on the console displays of players. They can be activated by the area or a message or a combination of both.
+`text = "text"` | This is the text that is shown.
+`in = 0` | This message activates this Text object. If it is zero, anyone entering the area will receive the message upon entering.
+`showEveryone = false` | Only the players occupying the the area will receive the message. 
+| Here's a table of how this works with the `in` message:
+
+`showEveryone` | `in` | Effect
+---------------+------+--------
+`false` | 0 | A player entering the area will see the text
+`false` | set | Players within the area will see the text when the `in` message is received.
+`true` | 0 | Everyone will see the message when any player enters the area.
+`true` | set | Everyone will see the message whenever the in message is received.
+
+Superclass / Class | Description
+-------------------|------------
+**`Area Text`** | cont'd
+`restart = 75` | This is a delay in frames until this message can be shown again. Use this parameter to prevent showing the same message over and over many times when an in message might be received frequently or the player moves in an out of area bounds.
+`wait = 0` | This is a delay in frames from the time the message was triggered to the time that it will be shown. If you have a long message to show, you can break it into parts and show the parts with a delay.
+`start = @start` |
+`stop = 0` |
+`status = false` | Enable/disable showing this message by changing the initial status and the messages.
+`sound = snTextBlip` |
+`volume = 0.25` | Sound to play for this text message.
+`align = centerAlign` | How to align the text. Can be: leftAlign, centerAlign or rightAlign.
+**`[placed] Goody`** | Goodies are used to add to the capabilities of a player. It works similarly to a force field: a player that overlaps with the hologram will receive the prize.
+`shape = bspGoody` | The default shape looks a bit like a mayan pyramid. You can control the two colors used in the shape with the fill and outline color of the arc used to place the goody. **Note the recommended color codes below for each type of goody.** Alternatively, you can use the shapes for different objects, such as `bspMissile` and `bspGrenade` to represent various powerups.
+`altShape = 0` | This shape is shown when the goody is disabled. The default value of 0 makes the goody invisible when it is not enabled.
+`grenades = 0` | Number of grenades awarded. (yellow)
+`missiles = 0` | Number of missiles awarded. (magenta)
+`boosters = 0` | Number of boosters awarded. (red)
+`lives = 0` | Number of extra lives awarded. (white)
+`rearShield = false` | Set to true, if a rear shield is awarded. (?)
+`shield = 0` | Shield strength awarded. (blue)
+`power = 0` | Energy awarded. (green)
+`boostTime = 0` |  An immediately activated booster is awarded. The booster lasts for boostTime frames. (red)
+`hitScore = 0` | Points are awarded for touching this goody. (Goodies can NOT be hit or destroyed.) (black)
+`start = 0` |
+`stop = 0` |
+`status = true` | The goody can be controlled with messages and its initial status can be set with status.
+`out = 0` | The goody can trigger a message when it is taken.
+`sound = snGoody` |
+`volume = 0.5` | This sound is played when the goody is taken.
+`openSound = 0` | This sound is played when the goody is enabled.
+`closeSound = 0` | This sound is played when the goody is disabled.
+`speed = 0` | Similar to teleporters (rotating speed for shapes)
+`text = true` | **NOT IMPLEMENTED YET** Show a text message describing the contents of this goody when it is activated.
+**`[placed] Sound`** | Sound objects can be used for a wide variety of purposes. They can either be tied to a place or you can just play any arbitrary sound at any volume. You can even play music with them.
+`y = 10` | Y coordinate of location (X and Z are determined by the last arc segment position, exactly like any placed actor).
+`isPlaced = true` | This sound is tied to a place. Player movements affect the way the sound is played (left/right balance, phase balance and Doppler shift).
+`isMusic = false` |
+`isAmbient = true` | Ambient or music sound tracks can be disabled through a menu selection by the user. A user might want to disable ambient sounds to leave more processing power for graphics, to hear non-ambient sounds more clearly or to simply save some memory. If a sound object is in any way non-essential to game play, leave the `isAmbient` flag set to true. If the object plays music that is not absolutely essential to the level, set the `isMusic` parameter to true.
+`rate = 1` | Sound playback rate relative to the default rate of the sound resource.
+`loopCount = 0` | Sound resources can contain looped sections. This variable defines how many times the looped section is played. A value of 0 is special and means that the default loop count of the sound in question is used.
+`sound = 0` | Resource id of '`HSND`' resource to play.
+`volume = 10` | Sound volume for a placed sound.
+`volume[0] = volume` |
+`volume[1] = volume` | If the sound is not placed in a certain location, you can control the left and right volumes of the sound. Note that for a true 3D effect you should also specify a phase difference. `volume[0]` is the left side, `volume[1]` is right. Use lower volume settings than you would for placed sounds.
+`phase = 0` | The phase difference only applies to non-placed sounds (same as `volume[0]` and `volume[1]`). It has no effect on sounds that have `isPlaced` set to true. A negative phase will place the sound to the left and a positive will place it to the right. The exact number depends on the output sampling rate. Experiment with values between -100 and 100 to see how it works.
+`restart = true` | If restart is true, the sound can be played again by issueing a new start command.
+ | These are the message inputs for controlling the sound:
+`start = @start` | The start message obviously makes the sound start playing. By default it is set to the @start message, which is issued when the game starts.
+`stop = 0` |The stop message causes the sound to stop immediately.
+`kill = 0` | The kill message causes the sound to stop and sets restart to false so that another start message will not activate it.
+**Logic** | Logic objects are not visible, but allow you to combine messages in strange and interesting ways.
+**`[actor] [logic]`** | An abstract class of objects. They share the out[#] variables and restart flag
+`out = 0` |
+`out[0] = out` |
+`out[1] = 0` |
+`out[2] = 0` |
+```...``` |
+`out[9] = 0` | When a logic object activates, it can send up to ten messages out. To send the `@openSouthWestDoor` message, you would declare: `out = @openSouthWestDoor`
+`restart = true` | If this variable is set to true, the same logic object can be used more than once. When the conditions are triggered and messages are sent out, the logic object is reset to its original condition.
+`in = 0` |
+`in[0] = in` |
+`in[1] = 0` |
+`in[2] = 0` |
+`...` |
+`in[9] = 0` | You can have up to ten input messages in a logic object.
+**`[logic] Timer`** | Counts frames from activation and sends message when the timer expires. Note that a new incoming message can be used to postpone an active timer. (For instance, you can create a door that stays open as long as a switch is triggered regularly.)
+`wait = 16` | Wait for 16 frames before triggering. A negative timer value indicates that the timer should start counting immediately.
+**`[logic] Delay`** | Similar to Timer, but several messages can be in a sort of pipeline. If a timer receives more than one message before it activates, it will activate after "timer" frames from each activate message. One `Delay` logic timer can have up to 32 delayed messages queued.
+. | If you need a one-shot timer, set restart to false. New messages that arrive after the first one will no delay the triggering any further, because they will be queued.
+`wait = 16` | Delay in frames.
+**`[logic] And`** | All defined `in[#]` ports have to become true before this logic object activates.
+**`[logic] Counter`** | Counts incoming messages. A message on any input port is counted and when the count is reached, the out messages are sent.
+`n = 1` | Count to active. With this setting and the restart value set to "true", the Counter object effectively acts as an "or" gate.
+**`[logic] Distributor`** | Each activation activates a different `out[#]` message. The first time it's `out[0]`, then `out[1]`, `out[2]` and `out[3]`.
+ | Any undefined (0) `out[#]` messages are simply skipped. At least one has to be defined, of course. If the `restart` option is true, (it is set by default) after `out[3]` has been triggered, the next one is `out[0]` again.
+**`[logic] Base`** | This is a very special logic object. It has a location, so it uses the `y` and `baseHeight` variables and it has to be associated with an arc segment. When it receives an `in` message, it sends an immediate message for each `out` that has been defined. In this respect, it's a lot like an `Or` object, so it can be used as such. `Ufo` objects can detect a message coming from a `Base` object and they will change their home base to the location of the base object.
+ | The idea is that you can make a `Ufo` object travel a route or change destination by using `Base` objects combined with the `homeBase` variable of the `Ufo`.
+
+## Adjusters
 
 Adjusters are a special class of object. They are not actually kept in the game, but they are used to change various game parameters.
 
-**[placed] GroundColor** The last arc segment drawn before this object was created defines the color of the ground for this level.
-
-**[placed] SkyColor** The last arc segment drawn before this object was created defines the color of the sky for this level.
-
-n = 8 The horizon is shaded with this many colors. The colors range from the arc frame color (sky) to the fill color (horizon).
-
-verticalRangeMin = 0
-
-verticalRangeMax = 1000 The shading range is controlled by these two parameters. You may have to increase either one of the values, if your level has very high places and you want to avoid the effect of painting the ground with the horizon colors.
+Superclass / Class | Description
+-------------------|------------
+**`[placed] GroundColor`** | The last arc segment drawn before this object was created defines the color of the ground for this level.
+**`[placed] SkyColor`** | The last arc segment drawn before this object was created defines the color of the sky for this level.
+`n = 8` | The horizon is shaded with this many colors. The colors range from the arc frame color (sky) to the fill color (horizon).
+`verticalRangeMin = 0` |
+`verticalRangeMax = 1000` | The shading range is controlled by these two parameters. You may have to increase either one of the values, if your level has very high places and you want to avoid the effect of painting the ground with the horizon colors.
 
 Here's how you use these two adjusters:
 
-**[actor] [yon]** Yon limiter objects are special objects that do not have an effect on other game objects. Instead, they control the distance that is visible from within them. The primary reason for them is that if you have a level with tight spaces and insides, you can change the visible distance within a room or area to a smaller value to optimize drawing speed.
+**TODO**: *figure*
 
-Avara rendering is significantly slowed down by walled areas, because the objects behind the walls also need to be considered for drawing. If the yon distance is limited, the number of objects considered for rending is diminished and performance is improved.
-
-You can overlap multiple yon objects and the lowest yon value will then be used in the overlapping area.
-
-y = 0 Yon objects are placed using either thick rectangle or circle shapes and their altitude on the map is defined by y + baseHeight. (Just like normal objects)
-
-yon = -15 Negative values are treated so that the actual yon bound is an extension of the area's diameter. So a sphere with a 10 meter activeRange (or radius) would have a yon value of 10+10+15 = 35 meters by default.
-
-**[yon] YonSphere** This object is created in very much the same way as the area object, except you can use the range variable if you want. The idea is that when the viewpoint is in this sphere, the view distance is controlled by the "yon" variable of this object.
-
-activeRange = 0 If you set the activeRange to something other than 0, it will be used instead of the circle radius.
-
-**[actor] YonBox** Similar to the YonSphere, but with this object you can define a box-shaped area for the yon limiter. You use a thick-bordered box to define the area. Use a pen thickness of 3 points, for best results. (It's similar to a Ramp object, except it doesn't need the arc that ramps use)
-
-deltaY = 0 If deltaY is zero or negative, the rectangle corner rounding radius is used as the height of the yonBox. If the rectangle corners are unrounded, deltaY is "infinite" and the box area has no top or bottom limit.
+Superclass / Class | Description
+-------------------|------------
+**`[actor] [yon]`** | Yon limiter objects are special objects that do not have an effect on other game objects. Instead, they control the distance that is visible from within them. The primary reason for them is that if you have a level with tight spaces and insides, you can change the visible distance within a room or area to a smaller value to optimize drawing speed.
+ | Avara rendering is significantly slowed down by walled areas, because the objects behind the walls also need to be considered for drawing. If the yon distance is limited, the number of objects considered for rending is diminished and performance is improved.
+ | You can overlap multiple yon objects and the lowest yon value will then be used in the overlapping area.
+`y = 0` | Yon objects are placed using either thick rectangle or circle shapes and their altitude on the map is defined by y + baseHeight. (Just like normal objects)
+`yon = -15` | Negative values are treated so that the actual yon bound is an extension of the area's diameter. So a sphere with a 10 meter activeRange (or radius) would have a yon value of 10+10+15 = 35 meters by default.
+**`[yon] YonSphere`** | This object is created in very much the same way as the area object, except you can use the range variable if you want. The idea is that when the viewpoint is in this sphere, the view distance is controlled by the "yon" variable of this object.
+`activeRange = 0` | If you set the activeRange to something other than 0, it will be used instead of the circle radius.
+**`[actor] YonBox`** | Similar to the YonSphere, but with this object you can define a box-shaped area for the yon limiter. You use a thick-bordered box to define the area. Use a pen thickness of 3 points, for best results. (It's similar to a Ramp object, except it doesn't need the arc that ramps use)
+`deltaY = 0` | If deltaY is zero or negative, the rectangle corner rounding radius is used as the height of the yonBox. If the rectangle corners are unrounded, deltaY is "infinite" and the box area has no top or bottom limit.
 
 ## Other Variables
 
 Walls are created with rectangles and rounded rectangles. By default, they are all placed on ground level, but you can adjust the level of individual blocks by setting the `wa` variable *before* the wall is created. After each wall block, this variable is reset to zero. Here's an example:
 
-TODO: render
+**TODO**: _figure of wa use_
 
 Note how the text is *under* the rectangle. It doesn't have to be located underneath the rectangle, but it has to come before the rectangle in order to have an effect on that rectangle.
 
@@ -990,15 +657,16 @@ The variable `wallHeight` is used to control the height of walls that are made w
 
 The `baseHeight` variable is added to the altitude of all walls and is not reset after each wall. If you want to have a set of walls at a certain altitude, change `wb` to that altitude and change it back to zero after the walls have been created. Note that it also affects all objects that inherit from the "placed" class, so if you change the `baseHeight`, it will affect practically all visible objects.
 
-The variable wallShield sets the shield strengths for all the walls that are defined after the change. A negative shield value is indestructible. This is similar to the "shield" parameter for regular objects with the difference that once changed, it does not reset back to a default value, so you have to change it back yourself. The "wallPower" variable sets the blasting power of a wall. When a wall is destroyed, it behaves like a mine of "wallPower" power.
+The variable `wallShield` sets the shield strengths for all the walls that are defined after the change. A negative shield value is indestructible. This is similar to the `shield` parameter for regular objects with the difference that once changed, it does not reset back to a default value, so you have to change it back yourself. The `wallPower` variable sets the blasting power of a wall. When a wall is destroyed, it behaves like a mine of `wallPower` power.
 
-The variable "wallYon" is used to control the clipping distance of walls. See the discussion of the "yon" parameter for regular actor objects.
+The variable `wallYon` is used to control the clipping distance of walls. See the discussion of the `yon` parameter for regular actor objects.
 
-Walls also have traction control with the variables wallTraction and wallFriction. See the section on traction control variables for more information.
+Walls also have traction control with the variables `wallTraction` and `wallFriction`. See the section on traction control variables for more information.
 
 ## Level Variables and Special Messages
 
 Level variables do no affect a particular object, so they do not need to be inside object definitions. They affect the whole level. Here's the list of variables:
+
 ```
 // Lights (default light settings are stored here)
 ambient = 0.4
@@ -1007,16 +675,20 @@ light[1].i = 0.3 light[1].a = 20 light[1].b = 200
 light[2].i = 0.0 light[2].a = 45 light[2].b = 90
 light[3].i = 0.0 light[3].a = 45 light[3].b = 180
 ```
+
 There are four posible light sources in addition to ambient light. To place a lightsource, give it an intensity (the i component) between 0 and 1.0. The two angles indicate the direction that the light is coming from. The b angle is the compass reading and the a angle is the angle from the horizon. All lights are monochromatic white.
 
 Ambient light is not directional. For the most natural lighting, use some ambient light along with at least one or two directional lightsources. Directional lightsources cause a significant amount of calculations to be done, so in most circumstances you only want to use two. Using only one directional light source makes objects look quite dull on the side that is in the shadow.
 
 For each level, you should set the level designer name using the designer variable and the level information using the information variable:
+
 ```
 designer = "Inigo Montoya"
 information = "You killed my father--prepare to die."
 ```
+
 There are a few special special messages in Avara. The @start message that is issued at the start of a level. It was originally designed to start ambient sounds, but can be used to start timers and all kinds of interesting logic constructs. If you need a clock, you would use a delay:
+
 ```
 object Delay
     in[0] = @start
@@ -1025,7 +697,9 @@ object Delay
     delay = 15 // about one second
 end
 ```
+
 If you need to send messages to objects in a sequence, use a distributor with the above clock:
+
 ```
 object Distributor
     out[0] = @turnOn1
@@ -1035,21 +709,26 @@ object Distributor
     in[0] = @clockLights
 end
 ```
+
 The `@win` message is issued when in a multiplayer game the last player is left standing. This is useful for a deathmatch where everyone fights everyone else. `@winTeam` is issued when only one team is left to battle. This is useful for team battle where you want the message to be triggered when a team has annihilated all other teams.
 
 The following variables control the special player weapons:
+
 ```
 grenadePower = 2.5
 missilePower = 1.0
 missileTurnRate = 0.02
 missileAcceleration = 0.2
 ```
+
 The following variables control the maximum amounts of weapons that a player may carry at the start of a level:
+
 ```
 maxStartGrenades = 20
 maxStartMissiles = 10
 maxStartBoosts = 5
 ```
+
 The `lives` variable controls how many lives players have at the start of a level. The default value is 3.
 
 `gravity` controls the gravity on a level. The default value is 1.0.
@@ -1059,6 +738,7 @@ The `lives` variable controls how many lives players have at the start of a leve
 ## Target Groups and Object Masks
 
 Ufos and Guards can be made to target different kinds of objects, belonging to various different teams. The default is that they belong to the neutral (computer) team and shoot players of all other teams. The "watch" variable determines what types of objects are to be shot at. It can be a combination of: `playerMask`, `scoutMask`, `robotMask`, `targ1`, `targ2`, `targ3`, `targ4`, `targ5` and `targ6`. Guards, Ufos and Parasites and other moving automatons are robots, so they have the `robotMask` set. Players will have the `playerMask` and scouts will have the `scoutMask` set. The `targ#` masks exist so that you can create your own classes of targets for robots to shoot at. For instance, you can have a destructible solid that a group of Ufos is trying to demolish while the player's task is to protect the target. For instance:
+
 ```
 object Solid
     targetGroup = targ1
@@ -1071,19 +751,23 @@ object Ufo
     watch = targ1 + playerMask
 end
 ```
+
 The above will create a Solid that looks like a spaceship and can be destroyed and a Ufo that is interested in destroying the spaceship or any player within its range.
 
 Note that the "mask" parameter can be used to make robot objects take sides. For instance, to make a Ufo that plays on the green side:
+
 ```
 object Ufo
     mask = allTeams - T1
 end
 ```
+
 The above Ufo will shoot at any players not belonging to the green (team 1) team.
 
 ## Traction Control Variables
 
 There are three pairs of traction control variables:
+
 ```
 defaultTraction
 defaultFriction
@@ -1094,6 +778,7 @@ wallFriction = defaultFriction
 traction = defaultTraction
 friction = defaultFriction
 ```
+
 The default settings control how the bare ground behaves, so if you want to change only the ground, change the default values as the last thing on the level description. If you want to change all objects along with the ground, you can change the default settings as the first thing on the level.
 
 The `traction` variable represents a speed difference between the legs and the structure that a HECTOR is standing on. Speeds slower than `traction` exhibit static friction, which means that the leg is not sliding on the surface. Anything faster and the legs will start to slip (or slide) and the friction variable is used instead.
@@ -1113,21 +798,21 @@ The highest legal value for the friction variable is 1.0, although in practice y
 
 ## 3D Modeling for Avara
 
-You can use your own 3D models in Avara levels that you create. To do so, you have to convert your 3D model files into 'BSPT'-resources. Two separate applications are provided for this purpose.
+You can use your own 3D models in Avara levels that you create. To do so, you have to convert your 3D model files into '`BSPT`'-resources. Two separate applications are provided for this purpose.
 
 The first step is creating a 3D model. There are several considerations that you have to be aware of. Most importantly, you can't just use any 3D shape and expect Avara to be able to perform well. You have to learn to keep the number polygons low.
 
-Many 3D renderers allow you to use smooth shapes to describe your objects. These smooth shapes have to be converted into often large numbers of flat faces, because Avara can only draw polygons. The BSPViewer application is useful for determining how many polygons an object uses. Modeling programs often allow you to control the smoothness of the objects that are exported into DXF file format.
+Many 3D renderers allow you to use smooth shapes to describe your objects. These smooth shapes have to be converted into often large numbers of flat faces, because Avara can only draw polygons. The *BSPViewer* application is useful for determining how many polygons an object uses. Modeling programs often allow you to control the smoothness of the objects that are exported into DXF file format.
 
-Once you have created a 3D object that you would like to use in an Avara level, you have to export it to a format that the BSPSplitter application can use. BSPSplitter currently understands a subset of DXF files and the OFF .geom file format. Since DXF files provide very poor means to describe the colors of an object, the layer names in the DXF file are mapped into colors. For instance, StrataStudio Pro uses the layer names to store the names of the shapes. This means that all you have to do is to group each color into a separate shape and name that shape. You then map that name in the ColorLib text file into an RGB color or a set of colors (see the provided sample ColorLib file for details).
+Once you have created a 3D object that you would like to use in an Avara level, you have to export it to a format that the *BSPSplitter* application can use. *BSPSplitter* currently understands a subset of DXF files and the OFF .geom file format. Since DXF files provide very poor means to describe the colors of an object, the layer names in the DXF file are mapped into colors. For instance, *StrataStudio Pro* uses the layer names to store the names of the shapes. This means that all you have to do is to group each color into a separate shape and name that shape. You then map that name in the ColorLib text file into an RGB color or a set of colors (see the provided sample ColorLib file for details).
 
-The next step is to create a 'BSPT' resource with BSPSplitter. Select the level directory file you are using as the destination file, choose a suitable resource number between 1000 and 2999, make sure that the ColorLib file is chosen and that the right 3D geometry file is chosen and then process the geometry file into a 'BSPT' resource. For simple objects, processing is done quickly, but complicated objects can take a long time. If processing takes more than a minute or two, your object probably has too many polygons for it to be realistically used in Avara. You can switch out of the BSPSplitter program while it is processing the object or you can interrupt the process at any time by holding down the option, shift and control keys simultaneously (this will quit the application).
+The next step is to create a '`BSPT`' resource with *BSPSplitter*. Select the level directory file you are using as the destination file, choose a suitable resource number between 1000 and 2999, make sure that the ColorLib file is chosen and that the right 3D geometry file is chosen and then process the geometry file into a '`BSPT`' resource. For simple objects, processing is done quickly, but complicated objects can take a long time. If processing takes more than a minute or two, your object probably has too many polygons for it to be realistically used in Avara. You can switch out of the *BSPSplitter* program while it is processing the object or you can interrupt the process at any time by holding down the option, shift and control keys simultaneously (this will quit the application).
 
-You can then drop your level directory file into the BSPViewer application and look at the BSP resource. Use the left and right arrow keys on your keyboard to scan through the 'BSPT' resources in that file, type in a few letters from the beginning of your model name or type the resource id number that you used.
+You can then drop your level directory file into the *BSPViewer* application and look at the BSP resource. Use the left and right arrow keys on your keyboard to scan through the '`BSPT`' resources in that file, type in a few letters from the beginning of your model name or type the resource id number that you used.
 
-The most important function of BSPViewer is backface removal. A polygon has two faces: a front face and a back face. For most polygons created with a program like "StrataVision", only the front face should be visible, which is what the default is for shape resources created by BSPSplitter. In some cases, you want both sides of the polygon to be visible or you may want the backface (inside) to be visible. BSPViewer allows you to get some control over what faces are visible.
+The most important function of *BSPViewer* is backface removal. A polygon has two faces: a front face and a back face. For most polygons created with a program like "StrataVision", only the front face should be visible, which is what the default is for shape resources created by *BSPSplitter*. In some cases, you want both sides of the polygon to be visible or you may want the backface (inside) to be visible. *BSPViewer* allows you to get some control over what faces are visible.
 
-Hit command-0 (zero) to clear the visibility flags of all faces. This makes the screen go blank, so have the object somewhere where you can see it. If you hold down the shift key, BSPViewer will draw all the faces regardless of their visibility status. **Important:** if you hit space, BSPViewer finds out which faces and which sides of the faces would be visible if you held down the shift key and adds those sides to the visibility flags. If you rotate the object while holding down shift, all the faces visible from the outside of the object become visible.
+Hit command-0 (zero) to clear the visibility flags of all faces. This makes the screen go blank, so have the object somewhere where you can see it. If you hold down the shift key, *BSPViewer* will draw all the faces regardless of their visibility status. **Important:** if you hit space, *BSPViewer* finds out which faces and which sides of the faces would be visible if you held down the shift key and adds those sides to the visibility flags. If you rotate the object while holding down shift, all the faces visible from the outside of the object become visible.
 
 If you want only the front faces to be visibile, hit command-1. If you want backfaces to be visibile, hit command-2. To have both sides of all polygons visibile, hit command-3.
 
@@ -1148,9 +833,11 @@ wallTemplate = bspStandardWall
 floorTemplate = bspStandardFloor
 ```
 
-In addition to the obviously needed 'BSPT' resource, you can optionally also create a 'BSPS'. A template for this resource type is provided with Avara. It defines the outside dimensions of the template. A wall template should be cubical in shape. The default cube extends 0.5 meters in all directions, thus the "size" in the template is 0.5. A floor template should be "square". Note that you can round the corners, if you want, but the aspect ratios of the shapes should always be 1:1:1 and 1:1. You can make the floor templates thick: the y direction is always left unscaled/unstretched.
+In addition to the obviously needed '`BSPT`' resource, you can optionally also create a '`BSPS`'. A template for this resource type is provided with Avara. It defines the outside dimensions of the template. A wall template should be cubical in shape. The default cube extends 0.5 meters in all directions, thus the "size" in the template is 0.5. A floor template should be "square". Note that you can round the corners, if you want, but the aspect ratios of the shapes should always be 1:1:1 and 1:1. You can make the floor templates thick: the y direction is always left unscaled/unstretched.
 
 Templates can either be scaled or stretched. Scaling produces results like this:
+
+**TODO**: _figure of scale example_
 
 Scaling works for practically all BSP shapes, so it is used by default. You can not however use it to make boxes or rectangles with constant width borders. You have to use the more limited "stretching" mode for that.
 
@@ -1158,13 +845,19 @@ Stretching takes the points that are half the dimension away from the origin and
 
 Stretching the same shape above to the same dimensions as above produces the following result:
 
+**TODO**: _stretch example_
+
 Note how the ends stay the same width as in the template. The following illustrates how stretching works: the areas inside the dotted lines are not touched during a stretch:
+
+
+**TODO**: _stretch geometry example_
 
 As shown this allows you to have an unchanging shape inside the stretched area.
 
-Appendix: Avara Definitions
+## Appendix: Avara Definitions
 
 This script is loaded before every level. It contains all the built-in variable declarations and constants for Avara levels.
+
 ```
 // Avara variables and constants
 // Do not make changes to this resource. To use the
