@@ -37,7 +37,7 @@ This means that by default 12 pt radius is equivalent to a wall height of 3 mete
 
 Walls can also be placed off the ground and on top of each other, to construct more complicated structures like roofed areas.
 
-Arc segments (like this: **TODO**: *arc drawing*) are used to indicate the position, direction and color of an object and can also be used to create quarter, half and 3/4 domes. The tip points to the direction the next object will be facing. If you want to place several objects in the exact same place, you can use the same arc segment for all of them. A good example of this would be a hologram (a 3D shape that you can walk through) combined with an object that does not have a shape (such as an reincarnation spot).
+Arc segments (like this: <img width="21" alt="Arc Segment" src="https://github.com/user-attachments/assets/f33114bd-2999-4f38-bada-a96385272c40">) are used to indicate the position, direction and color of an object and can also be used to create quarter, half and 3/4 domes. The tip points to the direction the next object will be facing. If you want to place several objects in the exact same place, you can use the same arc segment for all of them. A good example of this would be a hologram (a 3D shape that you can walk through) combined with an object that does not have a shape (such as an reincarnation spot).
 
 Ovals are used to mark areas or to create full domes. In the current implementation, only circular areas are supported, so if the horizontal and vertical dimensions of an oval are not equal (in other words it is not a circle), the larger dimension will be used for both. In practice the areas also extend up to form a full sphere, so keep that in mind when designing a level in three dimensions. (The area may extend from one floor to another.)
 
@@ -155,7 +155,7 @@ The most important kind of statement is the object declaration statement. It is 
 
 A list of classes that you can use is given later in this manual. The assignments are used to override default values for object parameters. Here's a real-life example of how you would define a door:
 
-**TODO: diagram**
+<img width="162" alt="door example figure" src="https://github.com/user-attachments/assets/03e9987f-07b9-4a56-828e-a43ddeb1bf0f">
 
 In the above example, @openDoor2 and @closeDoor2 are constants that are used as message numbers. Messages are broadcast between objects, so that if a player enters or leaves an area, it can trigger a message, which can in turn open or close any number of doors or activate other kinds of events. Notice that the door opens faster than it closes (openSpeed = 7, while closeSpeed = 5). The arc segment on the left side of the of the text defines which way the door is facing and where it is placed. The size of the arc is ignored.
 
@@ -345,7 +345,7 @@ Superclass / Class | Description
 **`[glow] Ramp`** | Ramps are like walls, but they are tilted and you use a thick-bordered rectangle (_3 point frame thickness is recommended_) **with** an arc segment, and the normal `object Ramp ... end` to create the object.
 `thickness` | You can change the thickness of the ramp by using a rounded rectangle or by changing this value.
 `deltaY = 1` | This is the difference in altitude that the ramp provides. The angle of the arc controls which way is up. The point of the arc points in the down direction. Note how the thickness of the ramp controls how steep it is too. 
- | Think of the `deltaY` parameter and the rectangle borders as a 3D box. The ramp itself fits perfectly inside this box, as long as thickness is smaller than `deltaY`. The thinner the ramp is, the steeper the climb itself becomes. 
+Think of the `deltaY` parameter and the rectangle borders as a 3D box. The ramp itself fits perfectly inside this box, as long as thickness is smaller than `deltaY`. The thinner the ramp is, the steeper the climb itself becomes. | <img width="300" alt="ramp example" src="https://github.com/user-attachments/assets/9bf2bd4f-7ef1-46bf-b821-247fe7ea32d7">
  | Note that a rectangle with 0 rounding will produce a zero thickness ramp, unless you change the thickness parameter.
 **`[glow] Mine`** | This is a proximity mine. It activates if a player moves close to it or if it is damaged severely enough. An activated mine can change shape or start to pulsate at a different rate After the activation period, it explodes. Any actors within a certain radius will be damaged when the mine explodes.
 `shape = bspMine` | This is the primary shape for a proximity mine. This shape is used for collision and hit detection, so the alternate shape is just window dressing (so to speak).
@@ -631,7 +631,8 @@ Superclass / Class | Description
 
 Here's how you use these two adjusters:
 
-**TODO**: *figure*
+<img width="219" alt="adjusters" src="https://github.com/user-attachments/assets/46c565c5-0bfc-4ec3-ab19-9f41990a507c">
+
 
 Superclass / Class | Description
 -------------------|------------
@@ -649,7 +650,7 @@ Superclass / Class | Description
 
 Walls are created with rectangles and rounded rectangles. By default, they are all placed on ground level, but you can adjust the level of individual blocks by setting the `wa` variable *before* the wall is created. After each wall block, this variable is reset to zero. Here's an example:
 
-**TODO**: _figure of wa use_
+<img width="130" alt="use of wa variable" src="https://github.com/user-attachments/assets/297f4884-9235-44c7-a237-b06ee504fd75">
 
 Note how the text is *under* the rectangle. It doesn't have to be located underneath the rectangle, but it has to come before the rectangle in order to have an effect on that rectangle.
 
@@ -837,7 +838,7 @@ In addition to the obviously needed '`BSPT`' resource, you can optionally also c
 
 Templates can either be scaled or stretched. Scaling produces results like this:
 
-**TODO**: _figure of scale example_
+<img width="328" alt="scale example" src="https://github.com/user-attachments/assets/6784f1ff-25aa-4c2e-a268-e123daa92057">
 
 Scaling works for practically all BSP shapes, so it is used by default. You can not however use it to make boxes or rectangles with constant width borders. You have to use the more limited "stretching" mode for that.
 
@@ -845,12 +846,11 @@ Stretching takes the points that are half the dimension away from the origin and
 
 Stretching the same shape above to the same dimensions as above produces the following result:
 
-**TODO**: _stretch example_
+<img width="335" alt="stretch example" src="https://github.com/user-attachments/assets/ef0ff717-e091-4418-a800-8e7aa6d62c4c">
 
 Note how the ends stay the same width as in the template. The following illustrates how stretching works: the areas inside the dotted lines are not touched during a stretch:
 
-
-**TODO**: _stretch geometry example_
+<img width="480" alt="geometry stretch diagram" src="https://github.com/user-attachments/assets/f77ba126-1d0a-4d22-8af3-a0cd7ee54e66">
 
 As shown this allows you to have an unchanging shape inside the stretched area.
 
