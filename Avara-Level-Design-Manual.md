@@ -534,12 +534,14 @@ Think of the `deltaY` parameter and the rectangle borders as a 3D box. The ramp 
 `showEveryone = false` | Only the players occupying the the area will receive the message. 
 | Here's a table of how this works with the `in` message:
 
+
 `showEveryone` | `in` | Effect
----------------+------+--------
+---------------|------|--------
 `false` | 0 | A player entering the area will see the text
 `false` | set | Players within the area will see the text when the `in` message is received.
 `true` | 0 | Everyone will see the message when any player enters the area.
 `true` | set | Everyone will see the message whenever the in message is received.
+
 
 Superclass / Class | Description
 -------------------|------------
