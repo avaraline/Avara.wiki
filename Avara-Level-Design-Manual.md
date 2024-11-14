@@ -1,3 +1,5 @@
+*This is a faithful reproduction of the original Avara Level Design manual that was originally provided alongside the game, in a folder called "Extras ƒ::Mission Editing/Creating ƒ". It is included here for historical reference purposes. The Avaraline port no longer uses PICT resources to store levels, but the scripting, object attributes, and basic logic elements are all the same as described here, so it is still a useful reference.*
+
 Version 1.0.0, Copyright ©1995-1996, Juri Munkki
 # Introduction
 
