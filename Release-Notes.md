@@ -12,7 +12,7 @@
   - resend request - fixed bug with wait loop and resend requests
   - send earlier - send packets before the processing loop so that others aren't waiting
   - frame catchup - tweak frame adjustment when falling behind
-  - dynamit LT - allow under-valued LT setting to increase dynamically by pre-sending packets under certain conditions
+  - dynamic LT - allow under-valued LT setting to increase dynamically by pre-sending packets under certain conditions
 * misc. rendering speedups - @silverfox
 * update LegacyRenderer (performance) - @silverfox
 * no more excessive GPU uploading - @silverfox
