@@ -1,0 +1,48 @@
+(most recent at the top)
+
+### 2025 Apr.
+
+* better ground fog - @silverfox
+* remove rainbow, fix normals - @silverfox
+* approximating haze for skybox - @silverfox
+* smog - @silverfox
+* fix crash when entering UTF8 chars during game chat (holding Option key on mac and typing) - @head
+* replace basic fog (exponential fading) - @silverfox
+* significant latency/networking improvements - @head
+  - resend request - fixed bug with wait loop and resend requests
+  - send earlier - send packets before the processing loop so that others aren't waiting
+  - frame catchup - tweak frame adjustment when falling behind
+  - dynamit LT - allow under-valued LT setting to increase dynamically by pre-sending packets under certain conditions
+* misc. rendering speedups - @silverfox
+* update LegacyRenderer (performance) - @silverfox
+* no more excessive GPU uploading - @silverfox
+* grouping static geometry (improves rendering performance) - @silverfox, @croc
+* `/dbg stats` to display realtime performance: FPS, RTT, LT - @head
+* Yon fade out, slight atmospheric fog - @silverfox
+
+### 2025 Mar.
+
+* fixed alpha blending - @silverfox
+* preliminary support for `verticalRangeMin` - @silverfox
+* support `verticalRangeMax` on sky - @silverfox
+* better alpha in legacy renderer, optimizations - @silverfox
+* fix chat tab, no longer gets in corrupt state - @head
+* can now resume games with checkmarks - @head
+* fixed side-loading of games so now it's possible to run multiple games at the same time - @head
+* put tags in roster window (level description) - @head
+* allow anyone to `/kick` if server is `/away` - @head
+* fix - remove finished players from LT calculation - @head
+* user broadcasts their Elo rating on login, each user assumed to have the most accurate value for themselves - @head
+
+### 2025 Feb.
+
+* Re-enable depth test before rendering HUD - @ty
+* prepend git SHA to info sent to tracker - @head
+* fixed `/teams` bug when a player changed case of their Name - @head
+* misc Auto LT improvements - @head
+  - server sends initial LT value
+  - can now set min LT value with `latencyToleranceMin`
+  - rewrote much of AutoLT algorithm to make it more stable
+* start to ping clients who are still logging in - @head
+* Added `defaultArgs` pref that allows for startup/load customizations - @head
+* Fix wall/ramp/yonbox alignment issues - @ty
