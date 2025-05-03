@@ -1,5 +1,9 @@
 (most recent at the top)
 
+### 2025 May
+
+* SQLite3 for recent levels, a lightweight database that could lead to other interesting improvements - @head
+
 ### 2025 Apr.
 
 * better ground fog - @silverfox
