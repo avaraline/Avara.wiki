@@ -6,6 +6,7 @@
 
 ### 2025 Apr.
 
+* replace model color palettes with material palettes, add specular lighting - @silverfox
 * better ground fog - @silverfox
 * remove rainbow, fix normals - @silverfox
 * approximating haze for skybox - @silverfox
