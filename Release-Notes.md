@@ -2,7 +2,9 @@
 
 ### 2025 May
 
+* shader noise - @vertigo
 * SQLite3 for recent levels, a lightweight database that could lead to other interesting improvements - @head
+* new feature - materials attributes for level designers - @silverfox
 
 ### 2025 Apr.
 
