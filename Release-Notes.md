@@ -2,7 +2,7 @@
 
 ### 2025 May
 
-* fixes to `wa` usage that fix some of the single-player levels (issue #277) - @croc
+* fixes to `wa` usage that fix some of the single-player levels ([issue #277](https://github.com/avaraline/Avara/issues/277)) - @croc
 * initial support for game controllers - @vertigo
 * `defaultYon` added as supported variable - @silverfox
 * team-colored names in Chat tab - @head
