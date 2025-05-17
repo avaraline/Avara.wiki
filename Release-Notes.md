@@ -2,6 +2,12 @@
 
 ### 2025 May
 
+* fixes to `wa` usage that fix some of the single-player levels (issue #277) - @croc
+* initial support for game controllers - @vertigo
+* `defaultYon` added as supported variable - @silverfox
+* team-colored names in Chat tab - @head
+* 100 NEW LEVELS in "crooked rain" set - authored by @sphinx, conversions by @croc
+* misc bug fixes & improvements to materials - @silverfox, @croc
 * shader noise - @vertigo
 * SQLite3 for recent levels, a lightweight database that could lead to other interesting improvements - @head
 * new feature - materials attributes for level designers - @silverfox
