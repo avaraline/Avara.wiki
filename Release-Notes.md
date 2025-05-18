@@ -2,6 +2,7 @@
 
 ### 2025 May
 
+* renamed "Start Game" button to "Start/Ready" and made it send the "ready" checkmark √ - @head
 * fixes to `wa` usage that fix some of the single-player levels ([issue #277](https://github.com/avaraline/Avara/issues/277)) - @croc
 * initial support for game controllers - @vertigo
 * `defaultYon` added as supported variable - @silverfox
