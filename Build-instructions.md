@@ -42,7 +42,7 @@ Avara previously did not support MSVC++, so the MSYS2 Mingw environment was used
 ### Linux
 On Debian based distributions of Linux, you can install the needed dependencies for building by running the following in a terminal:
 
-`apt-get -yq install libsdl2-dev libegl1-mesa-dev libgles2-mesa-dev clang libdirectfb-dev git make rsync`
+`apt-get -yq install libsdl2-dev libsqlite3-dev libegl1-mesa-dev libgles2-mesa-dev clang libdirectfb-dev git make rsync`
 
 `libdirectfb-dev` is an optional dependency for running headless tests.
 
