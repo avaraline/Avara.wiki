@@ -44,7 +44,7 @@ In early 2018, Avaraline's Dan Watson was able to port the game's THINK C source
 
 ### Future
 
-Juri has taken a back seat after posting the source, but has given us several pointers over the years. He can be found at his website at [cameraid.com](https://www.cameraid.com/)
+Juri can [still be found online](https://www.cameraid.com/) and welcomes comments and questions about Avara.
 
 So far, the project has eliminated bugs that existed in the original, allowed play with an adjustable frame rate from 60fps down to the original 15fps, vastly improved the networking reliability, and added our own anti-aliased, high definition graphics renderer. For the (double-digit in number!) [contributors](https://github.com/avaraline/Avara/blob/main/CONTRIBUTORS.md) to the project, Avara is an endless fount of ideas, problems, and potential.
 
