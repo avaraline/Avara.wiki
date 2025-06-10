@@ -30,16 +30,14 @@ Mac OS X was released in 2001. Avara was technically supported under the Classic
 
 The issues compacted the small community as players steadily upgraded their computers and were unable to run the game. In Mac OS X 10.5, the Classic environment was removed entirely, and third party software was required to emulate a Mac OS 9 environment.
 
-From 2005 onward, the game rarely saw more than a few players online any few months at a time. A small group of dedicated folks kept Avara alive by obtaining and maintaining older Mac hardware. 
-
-The optimal original retail Avara experience can be had on a [PowerMac G4 MDD](https://everymac.com/systems/apple/powermac_g4/specs/powermac_g4_1.25_mdd.html), the last and fastest PowerMac to support booting Mac OS 9 from disk. Avara sips RAM and makes full use of the 
+From 2005 onward, the game rarely saw more than a few players online any few months at a time. A small group of dedicated folks kept Avara alive by obtaining and maintaining older Mac hardware (one could have a quite excellent retail Avara experience on a [PowerMac G4 MDD](https://everymac.com/systems/apple/powermac_g4/specs/powermac_g4_1.25_mdd.html), the last and fastest PowerMac to support booting Mac OS 9 from disk, and they're usually cheap because they weigh 75 lbs).
 
 ### Open source
 
-By 2015, it was clear that Ambrosia Software had gone defunct. Their main forum and several other parts of their website went offline. The official Avara tracker, which was pretty much the only way to meet other players online, was taken down. In late 2018 [Ambrosia SW was finally closed down completely](https://lifeandtimes.games/episodes/files/pax-aus-19-ambrosia-sw-talk).
+By 2015, it was clear that Ambrosia Software had suffered. The main forum and several other parts of the ASW website went offline. The official Avara tracker, which was pretty much the only way to meet other players online in practice, was taken down with the rest. In late 2018 [Ambrosia SW was finally closed down completely](https://lifeandtimes.games/episodes/files/pax-aus-19-ambrosia-sw-talk).
 
-However, in 2017 Avaraline reached out to Juri asking for a copy of the source of the game. Juri was able to get clearance from ASW to release the source code and [posted it on Github in winter of that year](https://github.com/jmunkki/Avara).
+However, in 2017 Avaraline reached out to Juri directly to see if he would be comfortable posting the source for Avara. He received an informal blessing from what remained of ASW to release the source code and [posted it on Github in winter of that year](https://github.com/jmunkki/Avara).
 
-Our small group has [seen](https://github.com/rherriman/javara) [several](https://github.com/avaraline/pavara) [attempts](https://github.com/assertivist/vastan-unity) to rewrite the game for modern systems since 2010. With the original source and clearance from ASW, Avaraline's Dan Watson was able to port the game to modern C++ and get it running using SDL.
+Our small group has [seen](https://github.com/rherriman/javara) [several](https://github.com/avaraline/pavara) [attempts](https://github.com/assertivist/vastan-unity) to rewrite the game for modern systems since 2010. After Juri posted the original source of the game, many mysteries we encountered making our clones suddenly became quite clear. Avaraline's Dan Watson was able to port the game's THINK C source to modern C++ using SDL, some old [Macintosh Toolbox appendices (pdf)](https://developer.apple.com/library/archive/documentation/mac/pdf/MoreMacintoshToolbox.pdf), a 68k assembler manual, and a month of furious progress. 
 
-Now that the game can run on modern computers, Avaraline is trying to reconnect with as many of the old Avara fans as possible, to let them know that 25 years later, one of their favorite games lives on (and even plays on Windows/Linux)! At the same time, we hope to bring some baseline improvements to the way Avara plays and invite new players to join us.
+Now that the game can run on modern computers, Avaraline is trying to reconnect with as many of the old Avara fans as possible, to let them know that 25 years later, one of their favorite games lives on (and even plays on Windows/Linux)! At the same time, we hope to bring some baseline improvements to the way Avara plays and invite new players to join us. 
