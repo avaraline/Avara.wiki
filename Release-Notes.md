@@ -1,7 +1,19 @@
 (most recent at the top)
 
+### 2025 Jun
+
+* optimize code to make tests run faster - @head
+* updated ogg vorgis (sound handling) library - @croc
+* fix networking for LAN games and improve initial connections for clients with ambiguous/changing IPs - @head
+
 ### 2025 May
 
+* added ability to change FOV during game - @silverfox
+* fixed placement of Area/Text objects (fixes some single-player levels) - @vertigo
+* remove extraneous resources from production build - @vertigo
+* added ability to execute text commands immediately after √ - @head
+* added early iOS support - @vertigo
+* fixed sound bug on scimitar where sound would go away in certain conditions - @head
 * level-configurable visual “celestials” in the skybox based on light sources, fixes for blinn phong specular highlights, minor optimizations in shaders - @silverfox
 * renamed "Start Game" button to "Start/Ready" and made it send the "ready" checkmark √ - @head
 * fixes to `wa` usage that fix some of the single-player levels ([issue #277](https://github.com/avaraline/Avara/issues/277)) - @croc
