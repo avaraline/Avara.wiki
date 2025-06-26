@@ -3,7 +3,7 @@
 ### 2025 Jun
 
 * optimize code to make tests run faster - @head
-* updated ogg vorgis (sound handling) library - @croc
+* updated ogg vorbis (sound handling) library - @croc
 * fix networking for LAN games and improve initial connections for clients with ambiguous/changing IPs - @head
 
 ### 2025 May
