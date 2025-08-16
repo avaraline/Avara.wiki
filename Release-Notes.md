@@ -1,5 +1,9 @@
 (most recent at the top)
 
+### 2025 Aug
+
+* Elo updates - @head
+
 ### 2025 Jun
 
 * optimize code to make tests run faster - @head
