@@ -36,7 +36,7 @@ Avara previously did not support MSVC++, so the MSYS2 Mingw environment was used
 5. You should now be able to clone the repository: `git clone https://github.com/avaraline/Avara.git`
 6. Enter the repository: `cd Avara`
 7. Build: `make`
-8. You can now start the game with: `build/Avara.exe`
+8. You can now start the game with: `make run`
 9. (optional) Make an archive with DLLs and resources included: `make winapp`
 
 ### Linux
@@ -55,7 +55,7 @@ On Alpine,
 
 Finally,
 
-`git clone https://github.com/avaraline/Avara && cd Avara && make && build/Avara`
+`git clone https://github.com/avaraline/Avara && cd Avara && make && make run`
 
 should clone, build, and launch the game.
 
@@ -76,6 +76,6 @@ Finally, check out the repo: `git clone https://github.com/avaraline/Avara`
 
 After that, you should be able to build: `cd Avara && make`. 
 
-You can run the resulting build: `build/Avara`
+You can run the resulting build: `make run`
 
 Alternatively, use `make macapp` to copy the built application into an self-contained app bundle with the resources. You can provide a `SIGNING_ID` environment variable to create a signed app bundle. You should see Avara.app in the repo folder after this completes.
