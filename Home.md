@@ -44,13 +44,28 @@ Latency Tolerance is Avara's method of lag compensation. This is a factor by whi
 
 One can adjust the framerate to 64 ms to see the way that Classic Avara played in 1996. Then switch back to 16 ms for that 60fps feel.
 
-### That was too much.
+### That was too much. Can I have a TL;DR?
 
-TL;DR: Find the "Start/Ready" button and click it! Use WASD to walk around and click to shoot! Use Esc to pause!
+Find the "Start/Ready" button and click it! Use WASD to walk around and click to shoot! Use Esc to pause!
+
+### How do I change my keyboard controls?
+
+This is one of our more pressing issues: there is no graphical UI for configuring the game, besides the limited amount of controls shown in the sub-windows. 
+
+All preferences are stored in a JSON file under one's user folder on the OS one is using. Unfortunately, for keyboard configuration, this is the only option at this time. See [[Configuring your controls]].
+
+For other numeric or boolean options, you can use the `/p` text command, see [[Text command interface]].
+
+### How do I make levels? 
+
+This is currently a very manual process, eventually we would like to publish an integrated level editor.
+
+To create levels for Avara, you need a combination of knowledge of Classic Avara and the port. The original [[Avara Level Design Manual]] has much of the game-related info you need. However, the parts about the level file format and resource forks are no longer applicable: for more info see the [[Modern Avara Level Design (MALD) Guide]]. 
+
 
 ## Contributing
 
-Would **you** like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. It would be swell if you could join us on [IRC](irc://avaraline.net:6667/development) and/or [Discord](https://discord.gg/yw5qnBtJd5) for discussion. Some quick ground rules:
+Would **you** like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. Avara works quite well on most Linux distributions, we test on Fedora and Alpine (with musl). A considerable amount of development is done with Xcode on MacOS. It would be swell if you could join us on [IRC](irc://avaraline.net:6667/development) and/or [Discord](https://discord.gg/yw5qnBtJd5) for discussion. Some quick ground rules:
 
 * All patches must go through Pull Requests and pass the test suite
 * Absolutely no LLM-generated content is allowed: no exceptions, no litigation
