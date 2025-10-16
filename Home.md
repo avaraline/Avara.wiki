@@ -48,7 +48,7 @@ TL;DR: Find the "Start/Ready" button and click it! Use WASD to walk around and c
 
 ## Contributing
 
-Would you like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. It would be swell if you could join us on [IRC](irc://avaraline.net:6667/development) and/or [Discord](https://discord.gg/yw5qnBtJd5) for Some quick ground rules:
+Would you like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. It would be swell if you could join us on [IRC](irc://avaraline.net:6667/development) and/or [Discord](https://discord.gg/yw5qnBtJd5) for discussion. Some quick ground rules:
 
 * All patches must go through Pull Requests and pass the test suite
 * Absolutely no LLM-generated content is allowed: no exceptions, no litigation
