@@ -8,7 +8,7 @@ Avara was released in 1996 for Apple Macintosh. This project is a port of the op
 
 ### What is Avaraline?
 
-The "-line" part stands for Hotline. Avaraline was one of two fan-run Avara Hotline servers. The group of people behind Avaraline have stuck together (mostly) since the 90s. Nearly everyone built engineering careers of some kind. Avaraline makes up the majority of contributors to the project currently. You can still find Avaraline on [IRC](irc://avaraline.net:6667/avaraline) and [Discord](https://discord.gg/yw5qnBtJd5) (for now).
+The "-line" part stands for Hotline. Avaraline was one of two fan-run Avara Hotline servers. The group of people behind Avaraline have stuck together (mostly) since the 90s. Nearly everyone built engineering careers of some kind. Avaraline makes up the majority of contributors to the project currently. You can still find Avaraline on [IRC](irc://avaraline.net:6667/development) and [Discord](https://discord.gg/yw5qnBtJd5) (for now).
 
 ### Why hasn't there been a release since (insert years ago date)?
 
@@ -48,7 +48,7 @@ TL;DR: Find the "Start/Ready" button and click it! Use WASD to walk around and c
 
 ## Contributing
 
-Would you like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. Some quick ground rules:
+Would you like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. It would be swell if you could join us on [IRC](irc://avaraline.net:6667/development) and/or [Discord](https://discord.gg/yw5qnBtJd5) for Some quick ground rules:
 
 * All patches must go through Pull Requests and pass the test suite
 * Absolutely no LLM-generated content is allowed: no exceptions, no litigation
