@@ -69,3 +69,33 @@ Here is a teleporter. Note that in Classic, we could set up an alias to a resour
 ### The `set.json` file
 
 Its. a json
+
+### Adding custom sounds
+
+Use Audacity to export to OGG. Make sure that "Mono" (1 channel) is selected in your output settings. You might want to mix the sound down to mono if it is in stereo, just to make sure it will sound the same (sometimes stereo sounds can have cancelling effects when mixed down to mono).
+
+### Adding custom sound loops
+
+In every HSND in the JSON there are three keys:
+```
+      "Loop Start": 0,
+      "Loop End": 0,
+      "Loop Count": 0,
+```
+
+"Loop Start" is the sample count from the beginning where the looping section will return to after "Loop End"
+
+"Loop End" defines the end of the loop
+
+"Loop Count" is how many times it should loop before it quits. 0 is infinite
+
+The "loop Start" thing is used for things like the plasma and missiles. There's a louder portion (or "attack") at the beginning of the sound that serves as a "firing" noise and then it loops back to a second or so after the sound starts, to give the continuous "flying" noise. 
+
+If you just want a sound to loop, you just need to put in a "loop end" that makes sense. 
+
+      "Loop Start": 0,
+      "Loop End": 52919,
+      "Loop Count": 0,
+
+
+and it should work. To count the number of samples in a sound I just use Audacity to select the whole sound, and there's a "selection" toolbar that you can change from seconds to samples and get the count from there. This also works for selections or just the cursor generally, so you can use this to set up a Loop Start as well.
