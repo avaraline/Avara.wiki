@@ -1,3 +1,7 @@
+This is the Avara wiki. Here you can find documentation about playing and working on Avara.
+
+Use the right hand navigator to select a topic.
+
 ## Frequently Asked Questions
 
 ### What is Avara?
