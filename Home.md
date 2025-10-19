@@ -12,11 +12,11 @@ Avara was released in 1996 for Apple Macintosh. This project is a port of the op
 
 ### What is Avaraline?
 
-The "-line" part stands for Hotline. Avaraline was one of two fan-run Avara Hotline servers. The group of people behind Avaraline have stuck together (mostly) since the 90s. Nearly everyone built engineering careers of some kind. Avaraline makes up the majority of contributors to the project currently. One can still find Avaraline on [IRC](irc://avaraline.net:6667/development) and [Discord](https://discord.gg/yw5qnBtJd5) (for now).
+The "-line" part stands for Hotline. Avaraline was one of two fan-run Avara Hotline servers. The group of people behind Avaraline have stuck together (mostly) since the 90s. Many built engineering careers of some kind, and Avaraline makes up the majority of contributors to the project currently. One can still find Avaraline on [IRC](irc://avaraline.net:6667/development) and [Discord](https://discord.gg/yw5qnBtJd5) (for now).
 
 ### Why hasn't there been a release since (insert years ago date)?
 
-The project is NOT dead, I promise! The release mess is due to some tech debt in our CI/CD process via Github Actions. Basically, instead of releases, we do a build every time there are commits to main, and the same release gets updated with a new artifact. 
+The project is NOT dead! The release mess is due to some tech debt in our CI/CD process via Github Actions. Basically, instead of releases, we do a build every time there are commits to main, and the same release gets updated with a new artifact. 
 
 Versioning and releases are in the works, but for now we base everything off of the commit hash of the tip of the `main` branch. There have been improvements to this area, including [[Release Notes]] and a [tag](https://github.com/avaraline/Avara/releases/tag/stable) for what we consider a stable version of the game (which will eventually become the release tag).
 
