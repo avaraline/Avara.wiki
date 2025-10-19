@@ -72,7 +72,7 @@ To create levels for Avara, you need a combination of knowledge of Classic Avara
 Would **you** like to help Avaraline build the open-source Avara? The game is built with C++, but the repo contains a fair bit of Python as well. See [[Build instructions]]. Avara works quite well on most Linux distributions, we test on Fedora and Alpine (with musl). A considerable amount of development is done with Xcode on MacOS. It would be swell if you could join us on [IRC](irc://avaraline.net:6667/development) and/or [Discord](https://discord.gg/yw5qnBtJd5) for discussion. Some quick ground rules:
 
 * All patches must go through Pull Requests and pass the test suite
-* Absolutely no LLM-generated content is allowed: no exceptions, no litigation
+* Absolutely no LLM-generated content is allowed
 * Golden Rule: Project contributors must be courteous and show respect for marginalized peoples and other contributors/users
 * No racism, fascism, sexism, or other exclusionary intolerance is acceptable in any way
 
