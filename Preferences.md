@@ -15,7 +15,7 @@ This is a non-exhaustive list of preferences available in the port. You can set 
 `hudArrowStyle` | integer | 2 | 1: Classic HECTOR facing arrow style. 2: Ground-based HECTOR facing arrow
 `hudColor` | hex color | #03f5f5 | Color of the New HUD components
 `hudCriticalColor` | hex color | #fa1313 | Color of the health bar when health is below 33%
-`hudInertia` | float | 1.0 | Amount the HUD moves as the camera or HECTOR moves. Higher values make the HUD bounce further
+`hudInertia` | float | 1.0 | Amount the HUD components bounce as the camera or HECTOR moves. Higher values make the HUD bounce further
 `hudPositiveColor` | hex color | #51e87e | Color of the energy bar while boost is active
 `hudPreset` | integer | 2 | Layout configuration of the New HUD. 1: HUD parts are closer together near the center of the screen. 2: HUD parts are closer to the edges of the screen
 `hudShowBoosterCount` | boolean | true | Turns off the booster counter in the new hud style
