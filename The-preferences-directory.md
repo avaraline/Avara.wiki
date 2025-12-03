@@ -4,4 +4,4 @@ If Avara crashes, please go to this folder and grab a copy of `avara.log` before
 
 - Windows (paste into Win+R dialog): `%UserProfile%\AppData\Roaming\Avaraline\Avara\`
 - Mac (paste into "Go > Go to Folder" in the Finder): `~/Library/Application Support/Avaraline/Avara/`
-- Linux: ~/.local/share/Avaraline/Avara/
+- Linux: `~/.local/share/Avaraline/Avara/`
