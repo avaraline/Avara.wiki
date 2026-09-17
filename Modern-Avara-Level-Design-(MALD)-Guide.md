@@ -34,9 +34,9 @@ Finally, there is a required `set.json` file to tie everything together, store `
 
 ### Converter
 
-The level converter that automatically parses resource forks and creates ALF files is located in the `bin` folder of the source tree. It is written in python 3+ but the dependencies are pretty hairy, they include numpy and  
+The level converter that automatically parses resource forks and creates ALF files is located in the `bin` folder of the source tree. It is written in python 3+ but the dependencies are pretty hairy: numpy, and a C library called triangle, which usually needs to be compiled. Both of these are used for triangulating polygons with more than three edges, which were allowed in Avara's BSP resource format.
 
-* `levelset2rsrc.py` creates ".r" files, which are binary encoded resoure forks, from AppleDouble files. However this process only works on Macs as it requires filesystem extensions Apple provides.
+* `levelset2rsrc.py` creates ".r" files, which are binary encoded resource forks, from AppleDouble files. However this process only works on Macs as it requires filesystem extensions Apple provides.
 * `forker.py` parses and dumps resource forks from a ".r" file
 * `pict2alf.py` parses PICT binary and translates it to XML
 * `bspt.py` parses BSPT binary
@@ -46,7 +46,7 @@ The level converter that automatically parses resource forks and creates ALF fil
 
 ### ALFs
 
-ALFs are XML files, where each element corresponds to Classic's pairing of arc + text box in Claris Works. Instead of a drawing, we specify colors and positions as attributes on an element. Here's a Wall example:
+ALFs are XML files, where each element corresponds to Classic's pairing of arc + text box in ClarisWorks. Instead of a drawing, we specify colors and positions as attributes on an element. Here's a Wall example:
 
 ```
 <Wall color="#203608" color.1="#000000" x="17" y="3.95" z="-17" w="6" d="6" h="0.1" />
