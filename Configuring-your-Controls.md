@@ -1,3 +1,7 @@
+This was once required for configuring controls in Avara. Now you can use the settings screen, but these instructions still work if you can't use it for some reason.
+
+## Legacy control configuration
+
 Start by running the game at least once and closing it, so that it can create a preferences file, `prefs.json`. This file will be overwritten on every close to save network connection preferences, so be sure not to make edits until after you've closed Avara. It is located in your user profile folder, you can use any text editor to edit it.
 
 * Windows: `%UserProfile%\AppData\Roaming\Avaraline\Avara\`

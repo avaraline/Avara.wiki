@@ -24,23 +24,33 @@ Versioning and releases are in the works, but for now we base everything off of 
 
 For Windows/MacOS: [Go to the nightly release page](https://github.com/avaraline/Avara/releases/tag/0.7.0-nightly.20201230) and open the Assets drop down (if it isn't already open). Grab the file for one's platform: `Avara-<platform>-Nightly-<date>-<version>.zip`. This is as simple as we can make it at this time.
 
-### OK, I downloaded this thing, what do I do now?
+### How to play TL;DR
 
-When one opens Avara for the first time one will be presented with a number of floating sub-windows inside the game's main window. These windows partially emulate the original interface for Avara (a replacement interface is in the works). A level will load by default and the view will fly around the empty level in the background.
+Press "Single Player" from the main menu, and then press "Start/Ready". Press Escape to pause. WASD for movement, Q/E for alternate weapons, and either mouse button to fire.
 
-![Labelled screenshot of the Avara interface](https://img.avara.gg/uploads/original/24/11/b28f89b011b7e9557bb0ce1c7ab7.jpg)
+### More information
 
-If one just wants to jump into a game quickly to see what it is like, one can immediately press the "Start/Ready" button in the "Levels" window. This will drop one into the loaded level in solo mode. But before one does, note how to pause or abort the game: Escape and the 0 key respectively by default.
+When one opens Avara for the first time one will be presented with a main menu with several options. A level will load by default and the view will fly around the empty level in the background.
 
-Before one goes online, one should change their name: find the "Player" window, which should be the first window in the upper left, and double-click "Unnamed Player" to select-all, then one can type one's preferred moniker.
+If one just wants to jump into a game quickly to see what it is like, one can immediately press the "Single Player" button, followed by the "Start/Ready" button in the "Levels" window. This will drop one into the loaded level in solo mode. But before one does, note how to pause or abort the game: Escape, and the 0 key twice, respectively by default.
 
-To go online, use the "Refresh" button in the "Tracker" window to show currently online game servers. If one is present, a "Join" button will be shown on the right hand side, and one can click this to join into a game.
+### Online play
+
+Before one goes online, one should change their name: in the settings window under the Network tab, double-click "Unnamed Player" to select-all, then one can type one's preferred moniker.
+
+To go online, click "Play Online" on the main menu, then use the "Refresh" button in the "Tracker" window to show currently online game servers. If one is present, a "Join" button will be shown on the right hand side, and one can click this to join into a game.
 
 After one joins, other players on the server will be shown in the "Roster" window. Focus (click inside) this window to chat in-between games. To change one's team color, click one's name in the roster to get a drop-down.
 
-If there are no game servers available, one can use the "Server" window to start hosting. The top text field is the optional title of one's game server, the second field is the optional password, and the third button will start it up. 
+### Hosting
 
-The checkbox for "Register With Tracker" should be checked by default. If one checks this box and hosts a server, a notification will go out to other players that one wants to play, and one should see some people join up if it is a reasonable US hour. Alternatively, one can uncheck the "Register With Tracker" box to make a private server that one must invite people to via one's public IP address.
+Note that the best way to ensure players can connect to your server is to forward UDP port 19567 to your host machine.
+
+If there are no game servers available, one can use the "Host Server" button from the main menu to start hosting. The top text field is the optional title of one's game server, the second field is the optional password.
+
+The checkbox for "Register With Tracker" should be checked by default. If one checks this box and hosts a server, a notification will go out to other players that one wants to play, and one should usually see some people join up if it is a reasonable US hour. 
+
+Alternatively, one can uncheck the "Register With Tracker" box to make a private server that one must invite people to via one's public IP address.
 
 The "Server" window also hosts two important controls: one for Latency Tolerance or LT, and one for the framerate of the game.
 
@@ -48,15 +58,9 @@ Latency Tolerance is Avara's method of lag compensation. This is a factor by whi
 
 One can adjust the framerate to 64 ms to see the way that Classic Avara played in 1996. Then switch back to 16 ms for that 60fps feel.
 
-### That was too much. Can I have a TL;DR?
-
-Find the "Start/Ready" button and click it! Use WASD to walk around and click to shoot! Use Esc to pause!
-
 ### How do I change my keyboard controls?
 
-This is one of our more pressing issues: there is no graphical UI for configuring the game, besides the limited amount of controls shown in the sub-windows. 
-
-All preferences are stored in a JSON file under one's user folder on the OS one is using. Unfortunately, for keyboard configuration, this is the only option at this time. See [[Configuring your controls]].
+You can use the new Settings screen, accessible from the main menu, to set up your keyboard controls.
 
 For other numeric or boolean options, you can use the `/p` text command, see [[Text command interface]].
 
@@ -65,7 +69,6 @@ For other numeric or boolean options, you can use the `/p` text command, see [[T
 This is currently a very manual process, eventually we would like to publish an integrated level editor.
 
 To create levels for Avara, you need a combination of knowledge of Classic Avara and the port. The original [[Avara Level Design Manual]] has much of the game-related info you need. However, the parts about the level file format and resource forks are no longer applicable: for more info see the [[Modern Avara Level Design (MALD) Guide]]. 
-
 
 ## Contributing
 
