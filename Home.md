@@ -26,7 +26,7 @@ For Windows/MacOS: [Go to the nightly release page](https://github.com/avaraline
 
 ### How to play TL;DR
 
-Press "Single Player" from the main menu, and then press "Start/Ready". Press Escape to pause. WASD for movement, Q/E for alternate weapons, and either mouse button to fire.
+Press "Single Player" from the main menu, and then press "Start/Ready". Press Escape to pause. WASD for movement, Q/E for alternate weapons, and either mouse button to fire. For more gameplay controls, see [[How to Play]].
 
 ### More information
 
@@ -44,7 +44,7 @@ After one joins, other players on the server will be shown in the "Roster" windo
 
 ### Hosting
 
-Note that the best way to ensure players can connect to your server is to forward UDP port 19567 to your host machine.
+Note that the best way to ensure players can connect to your server is to forward UDP port 19567 to your host machine. See [[Configuring your Network]].
 
 If there are no game servers available, one can use the "Host Server" button from the main menu to start hosting. The top text field is the optional title of one's game server, the second field is the optional password.
 
