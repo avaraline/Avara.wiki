@@ -60,7 +60,7 @@ One can adjust the framerate to 64 ms to see the way that Classic Avara played i
 
 ### How do I change my keyboard controls?
 
-You can use the new Settings screen, accessible from the main menu, to set up your keyboard controls.
+You can use the Settings screen, accessible from the main menu, to set up your keyboard controls.
 
 For other numeric or boolean options, you can use the `/p` text command, see [[Text command interface]].
 
